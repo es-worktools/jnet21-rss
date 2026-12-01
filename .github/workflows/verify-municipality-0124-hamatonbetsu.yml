@@ -1,0 +1,39 @@
+name: Verify Municipality 0124 Hamatonbetsu RSS
+
+on:
+  push:
+    branches: [verify/hamatonbetsu-0124-rss-20261201]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install lxml
+      - name: Verify parser and overwrite protection
+        run: python -m unittest discover -s tests/hamatonbetsu -v
+      - name: Fetch the official list and generate the validation RSS
+        run: python scrape_municipality_0124_hamatonbetsu.py --output "$RUNNER_TEMP/municipality-0124-hamatonbetsu.xml"
+      - name: Inspect generated items
+        run: |
+          python - "$RUNNER_TEMP/municipality-0124-hamatonbetsu.xml" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+
+          for item in ET.parse(sys.argv[1]).findall("channel/item"):
+              print(item.findtext("pubDate"), item.findtext("link"), item.findtext("title"))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: municipality-0124-hamatonbetsu-verification
+          path: ${{ runner.temp }}/municipality-0124-hamatonbetsu.xml
+          retention-days: 7
