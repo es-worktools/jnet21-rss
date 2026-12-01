@@ -1,0 +1,70 @@
+name: Update Municipality 0124 Hamatonbetsu RSS
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "52 23 * * *" # 08:52 JST
+
+permissions:
+  contents: write
+
+concurrency:
+  group: municipality-0124-hamatonbetsu-rss
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      RSS_FILE: municipality-0124-hamatonbetsu.xml
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install lxml
+      - name: Generate RSS from the official news list
+        run: python scrape_municipality_0124_hamatonbetsu.py --output "$RSS_FILE"
+      - name: Commit and push RSS
+        shell: bash
+        run: |
+          git add -- "$RSS_FILE"
+          if git diff --cached --quiet -- "$RSS_FILE"; then
+            echo "RSS unchanged"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Municipality 0124 Hamatonbetsu RSS" -- "$RSS_FILE"
+
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:refs/heads/main; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 5 ]; then
+              break
+            fi
+
+            sleep "$((attempt * 2))"
+            git fetch --no-tags origin main
+            if git diff --quiet HEAD FETCH_HEAD -- "$RSS_FILE"; then
+              echo "Generated RSS is already on main"
+              exit 0
+            fi
+            if ! git diff --quiet HEAD^ FETCH_HEAD -- "$RSS_FILE"; then
+              echo "::error::RSS changed on main during generation. Run the workflow again."
+              exit 1
+            fi
+            git rebase FETCH_HEAD
+          done
+
+          echo "::error::Could not push RSS after five attempts."
+          exit 1
