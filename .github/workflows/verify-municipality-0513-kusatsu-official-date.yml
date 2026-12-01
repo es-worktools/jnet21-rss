@@ -1,0 +1,45 @@
+name: Verify Municipality 0513 Kusatsu official dates
+
+on:
+  push:
+    branches: [verify-0513-kusatsu-official-date-20261201]
+    paths:
+      - .github/workflows/verify-municipality-0513-kusatsu-official-date.yml
+      - .github/verification/verify_kusatsu_official_date.py
+      - scrape_municipality_0513_kusatsu.py
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install lxml
+      - name: Verify fixture cases and compare RSS from the live official list
+        env:
+          BASE_SHA: 91b53d7999e92bf69b4610ed078e618812f54f49
+        run: |
+          git show "${BASE_SHA}:scrape_municipality_0513_kusatsu.py" > "${RUNNER_TEMP}/original.py"
+          git show "${BASE_SHA}:municipality-0513-kusatsu.xml" > "${RUNNER_TEMP}/baseline.xml"
+          git hash-object scrape_municipality_0513_kusatsu.py
+          git hash-object "${RUNNER_TEMP}/baseline.xml"
+          python .github/verification/verify_kusatsu_official_date.py \
+            "${RUNNER_TEMP}/original.py" scrape_municipality_0513_kusatsu.py \
+            "${RUNNER_TEMP}/baseline.xml" "${RUNNER_TEMP}/verified.xml"
+          git hash-object "${RUNNER_TEMP}/verified.xml"
+      - name: Upload verification RSS
+        uses: actions/upload-artifact@v4
+        with:
+          name: municipality-0513-kusatsu-verification-rss
+          path: ${{ runner.temp }}/verified.xml
+          if-no-files-found: error
+          retention-days: 7
