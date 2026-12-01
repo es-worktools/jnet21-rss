@@ -1,0 +1,45 @@
+name: Verify Itami 1306 article domain
+
+on:
+  push:
+    branches: ["verify/itami-1306-article-domain-20261201"]
+    paths: [".github/workflows/verify-municipality-1306-itami-article-domain.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BASE_SHA: f97e4593b1fdc7c87ddcde5e8bec4e41621f22f1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install lxml
+        run: python -m pip install lxml
+      - name: Extract main baseline
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          git show "$BASE_SHA:scrape_municipality_1306_itami.py" > "$RUNNER_TEMP/itami-original.py"
+          git show "$BASE_SHA:municipality-1306-itami.xml" > "$RUNNER_TEMP/itami-baseline.xml"
+      - name: Reproduce and verify against current official JSON
+        run: |
+          python -u tests/municipality_1306_itami/verify_article_domains.py \
+            --original "$RUNNER_TEMP/itami-original.py" \
+            --candidate "scrape_municipality_1306_itami.py" \
+            --baseline "$RUNNER_TEMP/itami-baseline.xml" \
+            --output "$RUNNER_TEMP/itami-validation" | tee "$RUNNER_TEMP/itami-check.log"
+          cp "$RUNNER_TEMP/itami-check.log" "$RUNNER_TEMP/itami-validation/check.log"
+          git diff --exit-code -- municipality-1306-itami.xml
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: itami-1306-rss-verification
+          path: ${{ runner.temp }}/itami-validation
+          retention-days: 30
