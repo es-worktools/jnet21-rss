@@ -13,6 +13,7 @@ DATA_URL = 'https://www.city.itami.lg.jp/index.update.json'
 OUTPUT_FILE = 'municipality-1306-itami.xml'
 CHANNEL_TITLE = '1306_兵庫県伊丹市'
 ALLOWED_DOMAIN = urlparse(SOURCE_URL).netloc
+ALLOWED_ARTICLE_DOMAINS = {ALLOWED_DOMAIN, 'www.water.itami.hyogo.jp'}
 MAX_ITEMS = 30
 JST = timezone(timedelta(hours=9))
 OPENER = build_opener(HTTPCookieProcessor(CookieJar()))
@@ -46,7 +47,8 @@ def add(items, title, href, date, description=""):
     title = normalize(title)
     if not title or not href: raise RuntimeError("Missing article title or URL")
     url = urljoin(SOURCE_URL, href)
-    if urlparse(url).scheme not in {"http","https"} or urlparse(url).netloc != ALLOWED_DOMAIN:
+    article_url = urlparse(url)
+    if article_url.scheme not in {"http","https"} or article_url.netloc not in ALLOWED_ARTICLE_DOMAINS:
         raise RuntimeError("Unexpected article URL: " + url)
     if date is not None and (date.tzinfo is None or date > datetime.now(JST)):
         raise RuntimeError("Invalid publication date")
