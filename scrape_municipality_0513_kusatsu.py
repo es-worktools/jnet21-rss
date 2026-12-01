@@ -34,7 +34,12 @@ def fetch(url):
 def official_date(text):
     text = normalize(text)
     jp = re.search(r"(令和|平成)?(元|\d{1,4})年\s*(\d{1,2})月\s*(\d{1,2})日", text)
-    numeric = re.fullmatch(r"(20\d{2})[./-](\d{1,2})[./-](\d{1,2})", text)
+    numeric_text = text
+    if (text.startswith("(") and text.endswith(")")) or (
+        text.startswith("（") and text.endswith("）")
+    ):
+        numeric_text = text[1:-1].strip()
+    numeric = re.fullmatch(r"(20\d{2})[./-](\d{1,2})[./-](\d{1,2})", numeric_text)
     if jp:
         era,y,m,d = jp.groups()
         y = 1 if y == "元" else int(y)
@@ -63,8 +68,18 @@ def parse_source(text,source_url,items):
     if not nodes: raise RuntimeError("Official dated news list not found")
     for node in nodes:
         a=one(node,'./div[@class="info-list__title"]/a[@href]')
-        date=official_date(one(node,'./div[@class="info-list__date"]').text_content())
-        add(items,a.text_content(),a.get('href').strip(),date,source_url)
+        title = a.text_content()
+        href = a.get('href').strip()
+        date_text = None
+        try:
+            date_text = one(node,'./div[@class="info-list__date"]').text_content()
+            date = official_date(date_text)
+        except (RuntimeError, ValueError) as error:
+            raise RuntimeError(
+                f"{error}; title={normalize(title)!r}, url={urljoin(source_url, href)!r}, "
+                f"date={date_text!r}"
+            ) from error
+        add(items,title,href,date,source_url)
 
 def main():
     items={}
