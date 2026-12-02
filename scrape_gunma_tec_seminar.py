@@ -1,24 +1,20 @@
-import re
 import hashlib
+import re
+from calendar import monthrange
+from datetime import date, datetime
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from unicodedata import normalize
+from urllib.parse import unquote, urljoin, urlsplit
+from xml.etree.ElementTree import Element, ElementTree, SubElement, parse
+from zoneinfo import ZoneInfo
+
 import requests
 from bs4 import BeautifulSoup
-from urllib.parse import urljoin
-from xml.etree.ElementTree import Element, SubElement, ElementTree
-from datetime import datetime
 
 SOURCE_URL = "https://www.tec-lab.pref.gunma.jp/seminar-list/"
 BASE_URL = "https://www.tec-lab.pref.gunma.jp/"
 OUTPUT_FILE = "gunma-tec-seminar.xml"
-
-CURRENT_YEAR = datetime.now().year
-REIWA_YEAR = CURRENT_YEAR - 2018
-REIWA_YEAR_FULL = str(REIWA_YEAR).translate(
-    str.maketrans("0123456789", "０１２３４５６７８９")
-)
-PREVIOUS_REIWA_YEAR = REIWA_YEAR - 1
-PREVIOUS_REIWA_YEAR_FULL = str(PREVIOUS_REIWA_YEAR).translate(
-    str.maketrans("0123456789", "０１２３４５６７８９")
-)
 
 HEADERS = {
     "User-Agent": (
@@ -35,135 +31,189 @@ HEADERS = {
     "Pragma": "no-cache",
 }
 
-response = requests.get(
-    SOURCE_URL,
-    headers=HEADERS,
-    timeout=60,
-)
-response.raise_for_status()
 
-response.encoding = response.apparent_encoding
-soup = BeautifulSoup(response.text, "html.parser")
+def fetch_html(url):
+    response = requests.get(url, headers=HEADERS, timeout=60)
+    response.raise_for_status()
+    if urlsplit(response.url).netloc != urlsplit(BASE_URL).netloc:
+        raise ValueError(f"Unexpected redirect: {response.url}")
+    response.encoding = response.apparent_encoding
+    return response.text
 
-items = []
-seen = set()
 
-for a in soup.find_all("a", href=True):
-    title = a.get_text(" ", strip=True)
-    title = re.sub(r"\s+", " ", title).strip()
+def clean_text(node):
+    return re.sub(r"\s+", " ", node.get_text(" ", strip=True)).strip()
 
-    if not title:
-        continue
 
-    # 今年の研修・セミナーだけを対象
-    if (
-        str(CURRENT_YEAR) not in title
-        and f"令和{REIWA_YEAR}年" not in title
-        and f"令和{REIWA_YEAR_FULL}年" not in title
-    ):
-        continue
+def url_key(url):
+    parts = urlsplit(url)
+    return unquote(parts.path).rstrip("/"), parts.query
 
-    # 前年度の年度表記がある過去講座は除外
-    if (
-        f"令和{PREVIOUS_REIWA_YEAR}年度" in title
-        or f"令和{PREVIOUS_REIWA_YEAR_FULL}年度" in title
-    ):
-        continue
 
-    href = a.get("href", "").strip()
-
-    if not href:
-        continue
-
-    if href.startswith("#"):
-        continue
-
-    if href.startswith("javascript:"):
-        continue
-
+def article_url(anchor):
+    href = anchor.get("href", "").strip()
+    if not href or href.startswith(("#", "javascript:")):
+        return None
     url = urljoin(SOURCE_URL, href)
-
-    # 個別の研修・セミナー記事だけを対象
-    if "/seminar/" not in url:
-        continue
-
-    # 一覧ページ・カテゴリページ自身は除外
-    if url.rstrip("/") in {
-        SOURCE_URL.rstrip("/"),
-        "https://www.tec-lab.pref.gunma.jp/seminar",
-    }:
-        continue
-
-    if url.lower().endswith((
-        ".pdf",
-        ".doc",
-        ".docx",
-        ".xls",
-        ".xlsx",
-        ".ppt",
-        ".pptx",
+    if not url.startswith(BASE_URL):
+        return None
+    if urlsplit(url).path.lower().endswith((
+        ".pdf", ".doc", ".docx", ".xls", ".xlsx", ".ppt", ".pptx",
     )):
-        continue
+        return None
+    return url
 
-    title = title.replace(
-        "open_in_new",
-        ""
-    ).strip()
 
-    if len(title) < 8:
-        continue
+def normalized(value):
+    return normalize("NFKC", value)
 
-    key = (title, url)
-
-    if key in seen:
-        continue
-
-    seen.add(key)
-    items.append((title, url))
-
-rss = Element("rss", version="2.0")
-channel = SubElement(rss, "channel")
-
-SubElement(
-    channel,
-    "title"
-).text = "群馬県立産業技術センター 研修・セミナー情報"
-
-SubElement(
-    channel,
-    "link"
-).text = SOURCE_URL
-
-SubElement(
-    channel,
-    "description"
-).text = (
-    "群馬県立産業技術センターの研修・セミナー・講演会情報"
+# Only the official 開催日 field determines the last session. An explicit 年度
+# in the article title can resolve yearless dates within that fiscal year.
+FISCAL_YEAR = re.compile(r"(?:(令和)(元|\d+)|(20\d{2}))年\s*度")
+EVENT_DATE = re.compile(
+    r"(?<![\d.])(?:(令和\s*(?:元|\d+)\s*年|20\d{2}\s*年)\s*)?"
+    r"(\d{1,2})\s*月(?:\s*(\d{1,2})\s*日)?"
+    r"|(?<![\d/])(?:(20\d{2})/)?(\d{1,2})/(\d{1,2})(?![\d/])"
 )
+CLOSED = re.compile(r"開催\s*(?:終了|中止)|(?:募集|受付|申込(?:み)?)(?:を|は)?終了|終了しました|中止になりました")
 
-for title, url in items[:30]:
-    item = SubElement(channel, "item")
 
-    SubElement(item, "title").text = title
-    SubElement(item, "link").text = url
+def event_end(schedule, headline):
+    fiscal = FISCAL_YEAR.search(normalized(headline))
+    fiscal_year = None
+    if fiscal:
+        era, era_year, western = fiscal.groups()
+        fiscal_year = (2019 if era_year == "元" else 2018 + int(era_year)) if era else int(western)
 
-    unique_text = f"{title}|{url}"
+    dates = set()
+    month_ends = []
+    year = None
+    previous_month = None
+    for match in EVENT_DATE.finditer(normalized(schedule)):
+        explicit_year, month, day = match.groups()[:3] if match.group(2) else match.groups()[3:]
+        month = int(month)
+        if explicit_year:
+            value = re.sub(r"\s+", "", explicit_year).rstrip("年")
+            if value.startswith("令和"):
+                era_year = value[2:]
+                year = 2019 if era_year == "元" else 2018 + int(era_year)
+            else:
+                year = int(value)
+        elif year is not None and previous_month in (10, 11, 12) and month <= 3:
+            year += 1
+        elif year is None and fiscal_year is not None:
+            year = fiscal_year + (month <= 3)
+        if year is None:
+            continue
+        if day is None:
+            month_ends.append(date(year, month, monthrange(year, month)[1]))
+        else:
+            dates.add(date(year, month, int(day)))
+        previous_month = month
+    # Detailed sessions take precedence over the site's approximate month range.
+    return max(dates or month_ends, default=None)
 
-    unique_id = hashlib.sha256(
-        unique_text.encode("utf-8")
-    ).hexdigest()
 
-    SubElement(item, "guid").text = (
-        f"urn:gunma-tec-seminar:{unique_id}"
+def candidates(html, today, _fetch, known):
+    soup = BeautifulSoup(html, "html.parser")
+    section = soup.select_one(".seminar_container")
+    if section is None:
+        raise ValueError("Gunma seminar: missing seminar list")
+    cards = section.find_all("section", recursive=False)
+    if cards and len(cards) != len(section.find_all(recursive=False)):
+        raise ValueError("Gunma seminar: unexpected seminar list children")
+    if not cards and not re.fullmatch(r"(?:現在、?)?(?:開催予定の)?(?:研修・セミナー|セミナー)は(?:ございません|ありません)。?", clean_text(section)):
+        raise ValueError("Gunma seminar: unconfirmed empty seminar list")
+
+    eligible = []
+    for card in cards:
+        anchor = card.find("a", recursive=False)
+        if "category_card" not in card.get("class", []) or anchor is None or not anchor.has_attr("href"):
+            raise ValueError("Gunma seminar: incomplete seminar card")
+        title = anchor.select_one(".category_card_box_ttl")
+        dates = next(
+            (label.find_next_sibling("dd") for label in anchor.select("dl > dt")
+             if clean_text(label) == "開催日"),
+            None,
+        )
+        if title is None or not clean_text(title) or dates is None or not clean_text(dates):
+            raise ValueError("Gunma seminar: missing title or 開催日")
+        url = article_url(anchor)
+        if not url or not urlsplit(url).path.startswith("/seminar/") or urlsplit(url).path.rstrip("/") == "/seminar":
+            continue
+        headline = clean_text(title)
+        status = anchor.select_one(".category_card_box_period")
+        if CLOSED.search(normalized(headline)) or (
+            status is not None and CLOSED.search(normalized(clean_text(status)))
+        ):
+            continue
+        if url_key(url) not in known:
+            end = event_end(clean_text(dates), headline)
+            if end is None:
+                print(f"Gunma seminar: unknown event year, skipped {url}")
+                continue
+            if end < today:
+                continue
+        display = clean_text(anchor).replace("open_in_new", "").strip()
+        if len(display) >= 8:
+            eligible.append((display, url))
+
+    print(f"Gunma seminar: {len(cards)} official cards, {len(eligible)} eligible or already delivered")
+    return eligible[:30]
+
+def write_feed(path, channel_title, description, pick, today, fetch):
+    path = Path(path)
+    old = []
+    if path.exists():
+        root = parse(path).getroot()
+        channel = root.find("channel")
+        if root.tag != "rss" or channel is None or channel.findtext("link") != SOURCE_URL:
+            raise ValueError(f"Unexpected previous RSS: {path}")
+        old = channel.findall("item")
+        if any(not all(item.findtext(field) for field in ("title", "link", "guid")) for item in old):
+            raise ValueError(f"Incomplete previous RSS item: {path}")
+
+    known = {url_key(item.findtext("link")) for item in old}
+    fresh = []
+    for title, url in pick(fetch(SOURCE_URL), today, fetch, known):
+        key = url_key(url)
+        if key in known:
+            continue
+        known.add(key)
+        item = Element("item")
+        SubElement(item, "title").text = title
+        SubElement(item, "link").text = url
+        digest = hashlib.sha256(f"{title}|{url}".encode("utf-8")).hexdigest()
+        SubElement(item, "guid").text = f"urn:gunma-tec-seminar:{digest}"
+        fresh.append(item)
+
+    print(f"{path.name}: {len(fresh)} new, {len(old)} previous")
+    if not fresh:
+        return
+
+    rss = Element("rss", version="2.0")
+    channel = SubElement(rss, "channel")
+    SubElement(channel, "title").text = channel_title
+    SubElement(channel, "link").text = SOURCE_URL
+    SubElement(channel, "description").text = description
+    channel.extend((fresh + old)[:30])
+
+    with NamedTemporaryFile(dir=path.parent, delete=False) as temp:
+        temp_path = Path(temp.name)
+        try:
+            ElementTree(rss).write(temp, encoding="utf-8", xml_declaration=True)
+            temp.close()
+            temp_path.replace(path)
+        finally:
+            temp_path.unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    write_feed(
+        OUTPUT_FILE,
+        "群馬県立産業技術センター 研修・セミナー情報",
+        "群馬県立産業技術センターの研修・セミナー・講演会情報",
+        candidates,
+        datetime.now(ZoneInfo("Asia/Tokyo")).date(),
+        fetch_html,
     )
-
-ElementTree(rss).write(
-    OUTPUT_FILE,
-    encoding="utf-8",
-    xml_declaration=True,
-)
-
-print(
-    OUTPUT_FILE,
-    len(items[:30])
-)
