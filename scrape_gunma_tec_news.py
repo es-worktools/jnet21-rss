@@ -177,7 +177,7 @@ def candidates(html, today, fetch, known):
     if not rows and not re.fullmatch(r"(?:現在、?)?お知らせは(?:ございません|ありません)。?", clean_text(section)):
         raise ValueError("Gunma news: unconfirmed empty Information list")
 
-    eligible = {}
+    entries = []
     for anchor in rows:
         fields = [anchor.select_one(f".information__row__contents__{part}")
                   for part in ("date", "category", "sentense")]
@@ -192,10 +192,28 @@ def candidates(html, today, fetch, known):
             raise ValueError("Gunma news: missing article title")
         if not anchor.has_attr("href"):
             raise ValueError("Gunma news: missing Information link")
+        entries.append((anchor, published, category, title))
+
+    # Dated featured notices also met the former homepage-wide filter.
+    for anchor in soup.select(".pickup > .pickup__row .pickup__row__contents__wrapper > a[href]"):
+        posted = anchor.select_one(".pickup__row__contents__wrapper__date")
+        headline = anchor.select_one(".pickup__row__contents__wrapper__title")
+        if posted is None or headline is None or not clean_text(posted) or not clean_text(headline):
+            continue
+        try:
+            published = publication_date(clean_text(posted))
+        except ValueError:
+            print(f"Gunma news: unrecognized featured publication date {clean_text(posted)}")
+            continue
+        entries.append((anchor, published, "", clean_text(headline)))
+
+    eligible = {}
+    for anchor, published, category, title in entries:
         url = article_url(anchor)
         if not url or "/seminar/" in urlsplit(url).path or category == "研修・セミナー":
             continue
-        if not any(word in title for word in KEYWORDS) or any(word in title for word in EXCLUDE_KEYWORDS):
+        label = f"{category} {title}"
+        if not any(word in label for word in KEYWORDS) or any(word in label for word in EXCLUDE_KEYWORDS):
             continue
         if published > today or CLOSED.search(normalized(title)):
             continue
@@ -213,7 +231,9 @@ def candidates(html, today, fetch, known):
         display = clean_text(anchor).replace("open_in_new", "").strip()
         eligible.setdefault(url_key(url), (display, url))
 
-    print(f"Gunma news: {len(rows)} official rows, {len(eligible)} eligible or already delivered")
+    featured = len(entries) - len(rows)
+    print(f"Gunma news: {len(rows)} official rows, {featured} dated featured, "
+          f"{len(eligible)} eligible or already delivered")
     return list(eligible.values())[:30]
 
 def write_feed(path, channel_title, description, pick, today, fetch):

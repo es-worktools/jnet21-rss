@@ -128,6 +128,27 @@ class RolloverTests(unittest.TestCase):
             self.path.unlink(missing_ok=True)
             self.assertEqual([row[1] for row in self.feed(page, when, details)], [f"{SITE}/info/next-fy/"])
 
+    @unittest.skipUnless(FEED == "news", "news only")
+    def test_news_dated_featured_preserves_homepage_coverage(self):
+        page = news_page(news_row("/info/new/", "2026.12.30")) + """
+        <div class="pickup"><div class="pickup__row">
+          <div class="pickup__row__contents__wrapper">
+            <a href="/info/pickup/">
+              <div class="pickup__row__contents__wrapper__title">企業支援の公募</div>
+              <div class="pickup__row__contents__wrapper__date">２０２６．１２．２９</div>
+            </a>
+          </div>
+          <div class="pickup__row__contents__wrapper">
+            <a href="/info/standing/">
+              <div class="pickup__row__contents__wrapper__title">固定の研究支援案内</div>
+            </a>
+          </div>
+        </div></div>
+        """
+        current = self.feed(page, date(2027, 1, 1))
+        self.assertEqual([item[1] for item in current], [f"{SITE}/info/new/", f"{SITE}/info/pickup/"])
+        self.assertEqual(self.feed(page, date(2027, 1, 1)), current)
+
     @unittest.skipUnless(FEED == "seminar", "seminar only")
     def test_seminar_calendar_year_and_mixed_events(self):
         page = seminar_page(
@@ -280,7 +301,10 @@ def live(baseline):
     print(f"Published Pages and branch-base XML: {len(previous)} exact title/URL/GUID matches")
 
     soup = BeautifulSoup(raw, "html.parser")
-    selector = ".information > .information__row > a" if FEED == "news" else ".seminar_container > section > a"
+    selector = (
+        ".information > .information__row > a, .pickup > .pickup__row .pickup__row__contents__wrapper > a[href]"
+        if FEED == "news" else ".seminar_container > section > a"
+    )
     official = {generator.url_key(generator.article_url(a)): generator.clean_text(a)
                 for a in soup.select(selector) if generator.article_url(a)}
     for title, url, guid in previous:
