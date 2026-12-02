@@ -1,0 +1,36 @@
+name: Verify ECCJ 0138 integrated RSS
+
+on:
+  push:
+    branches:
+      - verify/eccj-0138-integration-20261202
+    paths:
+      - scrape_eccj_news.py
+      - tests/verify_eccj_0138_integration.py
+      - .github/workflows/verify-eccj-0138-integration.yml
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install requests beautifulsoup4
+      - name: Check approved baseline and compare official HTML
+        run: |
+          set -eu
+          git show HEAD^:scrape_eccj_news.py > "$RUNNER_TEMP/eccj-main.py"
+          git show HEAD^:eccj-news.xml > "$RUNNER_TEMP/eccj-published.xml"
+          test "$(git hash-object "$RUNNER_TEMP/eccj-main.py")" = 53ad70d850d0ef3d39adba1102b94758e2ce1d8b
+          test "$(git hash-object "$RUNNER_TEMP/eccj-published.xml")" = 1bd18675cf9f9719bcb8745f4682ecf9bc4e1782
+          python tests/verify_eccj_0138_integration.py "$RUNNER_TEMP/eccj-main.py" \
+            scrape_eccj_news.py "$RUNNER_TEMP/eccj-published.xml" --live
+          git diff --exit-code
