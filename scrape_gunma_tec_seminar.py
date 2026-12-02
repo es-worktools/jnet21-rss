@@ -125,7 +125,7 @@ def candidates(html, today, _fetch, known):
     if not cards and not re.fullmatch(r"(?:現在、?)?(?:開催予定の)?(?:研修・セミナー|セミナー)は(?:ございません|ありません)。?", clean_text(section)):
         raise ValueError("Gunma seminar: unconfirmed empty seminar list")
 
-    eligible = []
+    eligible = {}
     for card in cards:
         anchor = card.find("a", recursive=False)
         if "category_card" not in card.get("class", []) or anchor is None or not anchor.has_attr("href"):
@@ -156,10 +156,10 @@ def candidates(html, today, _fetch, known):
                 continue
         display = clean_text(anchor).replace("open_in_new", "").strip()
         if len(display) >= 8:
-            eligible.append((display, url))
+            eligible.setdefault(url_key(url), (display, url))
 
     print(f"Gunma seminar: {len(cards)} official cards, {len(eligible)} eligible or already delivered")
-    return eligible[:30]
+    return list(eligible.values())[:30]
 
 def write_feed(path, channel_title, description, pick, today, fetch):
     path = Path(path)
@@ -175,8 +175,10 @@ def write_feed(path, channel_title, description, pick, today, fetch):
 
     known = {url_key(item.findtext("link")) for item in old}
     fresh = []
+    selected = set()
     for title, url in pick(fetch(SOURCE_URL), today, fetch, known):
         key = url_key(url)
+        selected.add(key)
         if key in known:
             continue
         known.add(key)
@@ -196,7 +198,13 @@ def write_feed(path, channel_title, description, pick, today, fetch):
     SubElement(channel, "title").text = channel_title
     SubElement(channel, "link").text = SOURCE_URL
     SubElement(channel, "description").text = description
-    channel.extend((fresh + old)[:30])
+    # Keep previously delivered rows still inside the official 30-item window.
+    # Otherwise an official reordering can reintroduce an evicted row on the next run.
+    if len(fresh) + len(old) > 30:
+        ranked = sorted(old, key=lambda item: url_key(item.findtext("link")) not in selected)
+        keep = set(ranked[:30 - len(fresh)])
+        old = [item for item in old if item in keep]
+    channel.extend(fresh + old)
 
     with NamedTemporaryFile(dir=path.parent, delete=False) as temp:
         temp_path = Path(temp.name)

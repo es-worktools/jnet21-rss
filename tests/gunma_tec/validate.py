@@ -225,6 +225,36 @@ class RolloverTests(unittest.TestCase):
         self.assertEqual(updated[1:], original[:29])
         self.assertEqual(self.feed(next_page, when), updated)
 
+    def test_cap_respects_official_reordering_without_replay(self):
+        ids = [f"item-{i}" for i in range(30)]
+        when = date(2026, 12, 31)
+        old = self.feed(self.source(ids), when)
+        page = self.source(["new", ids[-1], *ids[:-1]])
+        updated = self.feed(page, when)
+        self.assertEqual(len(updated), 30)
+        self.assertEqual(updated[1:], old[:28] + old[-1:])
+        self.assertEqual(self.feed(page, when), updated)
+
+    @unittest.skipUnless(FEED == "news", "news only")
+    def test_news_failed_detail_does_not_delay_independent_notices(self):
+        when = date(2026, 12, 31)
+        old = self.feed(self.source(["old"]), when)
+        page = self.source(["deferred", "new", "old"])
+
+        def fetch(url):
+            if url == generator.SOURCE_URL:
+                return page
+            if "/deferred/" in url:
+                raise requests.HTTPError("503")
+            return ""
+
+        updated = produce(self.path, fetch, when)
+        self.assertEqual(updated[1:], old)
+        self.assertIn("/new/", updated[0][1])
+        resumed = self.feed(page, when)
+        self.assertIn("/deferred/", resumed[0][1])
+        self.assertEqual(resumed[1:], updated)
+
     def test_write_failure_keeps_original_and_clean_temp(self):
         when = date(2026, 12, 31)
         self.feed(self.source(["old"]), when)
@@ -275,6 +305,7 @@ def live(baseline):
             print(f"Official deadline for {url}: {generator.recruitment_details(fetch(url), published_on)}")
 
     old = compile(Path(baseline).read_text(), SCRIPT, "exec")
+    print(f"Official listing rows: {len(soup.select(selector))}")
     for day in (date(2026, 12, 2), date(2026, 12, 31), date(2027, 1, 1),
                 date(2027, 3, 31), date(2027, 4, 1)):
         with TemporaryDirectory() as directory, chdir(directory):
@@ -295,9 +326,14 @@ def live(baseline):
             assert path.read_bytes() == first
             assert set(previous).issubset(candidate)
             assert len(candidate) <= 30
+            assert first == published or len(candidate) > len(previous)
+            active = generator.candidates(raw, day, fetch, set())
             added = [entry for entry in candidate if entry not in previous]
             print(f"{day} | legacy={len(legacy)} candidate={len(candidate)} "
-                  f"preserved={len(previous)} new={len(added)} rerun=identical")
+                  f"preserved={len(previous)} new={len(added)} "
+                  f"eligible_without_history={len(active)} rerun=identical")
+            for _, url in active:
+                print(f"  Eligible: {url}")
             for title, url, guid in added:
                 print(f"  New: {title} | {url} | {guid}")
 
