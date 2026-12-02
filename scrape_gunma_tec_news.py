@@ -93,7 +93,7 @@ POST_DATE = re.compile(r"(\d{4})[./-](\d{1,2})[./-](\d{1,2})|"
                        r"(令和(?:元|\d+)年|\d{4}年)\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日")
 DEADLINE_DATE = re.compile(
     r"(?<!\d)(?:(令和(?:元|\d+)年|\d{4}年)\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日"
-    r"|(?:(\d{4})[./-])?(?<!\d)(\d{1,2})[./](\d{1,2})(?!\d)"
+    r"|(?<![\d./-])(?:(\d{4})[./-])?(\d{1,2})[./-](\d{1,2})(?![\d./-])"
 )
 DEADLINE_LABEL = re.compile(r"(?:応募|申込(?:み)?|申請|募集|受付|受付申込)(?:期間|締切(?:日|り)?|期限|〆切)")
 CLOSED = re.compile(r"(?:募集|応募|申込(?:み)?|受付)(?:を|は)?(?:終了(?:しました)?|締め切りました)|募集停止")
@@ -120,6 +120,8 @@ def deadline_in(text, published):
     previous_month = None
     for match in DEADLINE_DATE.finditer(normalized(text)):
         explicit_year, month, day = match.groups()[:3] if match.group(2) else match.groups()[3:]
+        if not explicit_year and "-" in match.group(0):
+            continue
         month = int(month)
         if explicit_year:
             year = year_number(explicit_year)
@@ -175,7 +177,7 @@ def candidates(html, today, fetch, known):
     if not rows and not re.fullmatch(r"(?:現在、?)?お知らせは(?:ございません|ありません)。?", clean_text(section)):
         raise ValueError("Gunma news: unconfirmed empty Information list")
 
-    eligible = []
+    eligible = {}
     for anchor in rows:
         fields = [anchor.select_one(f".information__row__contents__{part}")
                   for part in ("date", "category", "sentense")]
@@ -199,16 +201,20 @@ def candidates(html, today, fetch, known):
             continue
         key = url_key(url)
         if key not in known:
-            closed, deadline = recruitment_details(fetch(url), published)
+            try:
+                closed, deadline = recruitment_details(fetch(url), published)
+            except (requests.RequestException, ValueError) as exc:
+                print(f"Gunma news: deferred notice after detail error {url}: {exc}")
+                continue
             recent = (today - published).days <= RECENT_DAYS
             if closed or (deadline < today if deadline is not None else not recent):
                 print(f"Gunma news: skipped closed or old notice {url}")
                 continue
         display = clean_text(anchor).replace("open_in_new", "").strip()
-        eligible.append((display, url))
+        eligible.setdefault(url_key(url), (display, url))
 
     print(f"Gunma news: {len(rows)} official rows, {len(eligible)} eligible or already delivered")
-    return eligible[:30]
+    return list(eligible.values())[:30]
 
 def write_feed(path, channel_title, description, pick, today, fetch):
     path = Path(path)
@@ -224,8 +230,10 @@ def write_feed(path, channel_title, description, pick, today, fetch):
 
     known = {url_key(item.findtext("link")) for item in old}
     fresh = []
+    selected = set()
     for title, url in pick(fetch(SOURCE_URL), today, fetch, known):
         key = url_key(url)
+        selected.add(key)
         if key in known:
             continue
         known.add(key)
@@ -245,7 +253,13 @@ def write_feed(path, channel_title, description, pick, today, fetch):
     SubElement(channel, "title").text = channel_title
     SubElement(channel, "link").text = SOURCE_URL
     SubElement(channel, "description").text = description
-    channel.extend((fresh + old)[:30])
+    # Keep previously delivered rows still inside the official 30-item window.
+    # Otherwise an official reordering can reintroduce an evicted row on the next run.
+    if len(fresh) + len(old) > 30:
+        ranked = sorted(old, key=lambda item: url_key(item.findtext("link")) not in selected)
+        keep = set(ranked[:30 - len(fresh)])
+        old = [item for item in old if item in keep]
+    channel.extend(fresh + old)
 
     with NamedTemporaryFile(dir=path.parent, delete=False) as temp:
         temp_path = Path(temp.name)
