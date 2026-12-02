@@ -105,11 +105,28 @@ for tag in soup.find_all(True):
         strip=True
     )
 
-    if link_title in {
+    if link_title == "人材公募のページ":
+        # この募集の本文リンクだけを例外とし、記事単位のアンカーを使う。
+        row = heading.find_parent("tr")
+        date_cell = row.find("td", recursive=False) if row else None
+        anchor = date_cell.find("a", id=True) if date_cell else None
+        if (
+            "エネルギー使用合理化専門員登録" not in title
+            or "公募" not in title
+            or row is None
+            or a.find_parent("tr") is not row
+            or url != "https://www.eccj.or.jp/recruit/index.html"
+            or anchor is None
+            or not re.fullmatch(
+                rf"{current_year % 100:02d}{month:02d}{day:02d}[a-z]?", anchor["id"]
+            )
+        ):
+            continue
+        url = urljoin(SOURCE_URL, f"index.html#{anchor['id']}")
+    elif link_title in {
         "ホームページ",
         "こちら",
         "ホームページをご覧ください。",
-        "人材公募のページ",
         "新着情報トップ",
     }:
         continue

@@ -1,0 +1,42 @@
+name: Verify ECCJ News RSS
+
+on:
+  push:
+    branches:
+      - verify/eccj-0138-recruit-20261202
+      - verify/eccj-0138-year-20261202
+    paths:
+      - scrape_eccj_news.py
+      - tests/verify_eccj_news.py
+      - .github/workflows/verify-eccj-news.yml
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install requests beautifulsoup4
+      - name: Compare fixture and live source
+        env:
+          VERIFY_BRANCH: ${{ github.ref_name }}
+        run: |
+          set -eu
+          case "$VERIFY_BRANCH" in
+            verify/eccj-0138-recruit-20261202) mode=recruit ;;
+            verify/eccj-0138-year-20261202) mode=year ;;
+            *) exit 1 ;;
+          esac
+          git show HEAD^:scrape_eccj_news.py > "$RUNNER_TEMP/eccj-main.py"
+          git show HEAD^:eccj-news.xml > "$RUNNER_TEMP/eccj-published.xml"
+          python tests/verify_eccj_news.py "$mode" "$RUNNER_TEMP/eccj-main.py" \
+            scrape_eccj_news.py "$RUNNER_TEMP/eccj-published.xml" --live
+          git diff --exit-code
