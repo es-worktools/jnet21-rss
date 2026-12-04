@@ -1,0 +1,35 @@
+name: Verify Municipality 1175 Ryuoh external URL handling
+
+on:
+  push:
+    branches: ['verify/1175-ryuoh-external-url-261204']
+    paths:
+      - 'scrape_municipality_1175_ryuoh.py'
+      - 'tests/validate_municipality_1175_ryuoh.py'
+      - '.github/workflows/verify-municipality-1175-ryuoh.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: python -m pip install lxml
+      - name: Reproduce the failure and verify the recovery
+        env:
+          BASE_SHA: 319cab8cf33cc2f01e451177b9669a3ff0d00a7f
+        run: |
+          git show "$BASE_SHA:scrape_municipality_1175_ryuoh.py" > "$RUNNER_TEMP/original-ryuoh.py"
+          test "$(git hash-object municipality-1175-ryuoh.xml)" = e6feee95ce29db76daaac72fc6c189ed9888a115
+          python tests/validate_municipality_1175_ryuoh.py --original "$RUNNER_TEMP/original-ryuoh.py"
+          git diff --exit-code -- municipality-1175-ryuoh.xml
