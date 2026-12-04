@@ -14,6 +14,8 @@ OUTPUT_FILE = 'municipality-1175-ryuoh.xml'
 CHANNEL_TITLE = '1175_滋賀県竜王町'
 ALLOWED_DOMAIN = urlparse(SOURCE_URL).netloc
 ALLOWED_ARTICLE_DOMAINS = {ALLOWED_DOMAIN, "ryu-suku.town.ryuoh.shiga.jp"}
+MARATHON_NOTICE_HREF = "https://doragon-sports.blog.jp/"
+MARATHON_NOTICE_TITLE = "【竜王町スポーツ協会ホームページ】2027ドラゴン元旦マラソンを開催します(外部リンク)"
 MAX_ITEMS = 30
 JST = timezone(timedelta(hours=9))
 OPENER = build_opener(HTTPCookieProcessor(CookieJar()))
@@ -59,7 +61,13 @@ def parse_source(text, items):
     links = container.xpath('.//span[@class="list_text"]/a[@href]')
     if not links: raise RuntimeError("Official new-arrivals list missing")
     for a in links:
-        add(items, a.text_content(), a.get('href'), None, "公式新着欄は掲載日非表示のためpubDate省略")
+        title = a.text_content()
+        href = a.get('href')
+        # The association's home page is reused, so the URL alone cannot identify this notice.
+        if href == MARATHON_NOTICE_HREF and normalize(title) == MARATHON_NOTICE_TITLE:
+            print(f"Skipping out-of-scope marathon notice: {title.strip()} ({href})")
+            continue
+        add(items, title, href, None, "公式新着欄は掲載日非表示のためpubDate省略")
         if len(items) >= MAX_ITEMS: break
 
 
