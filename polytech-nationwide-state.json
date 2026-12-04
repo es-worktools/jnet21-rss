@@ -6996,14 +6996,14 @@
     },
     "1bcfa01390182d77fa8f6c9d3d2fc7b8fcda9caa0e90a5376efc2f16c8c84396": {
       "code": "3M421",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター岩手",
       "key": "1bcfa01390182d77fa8f6c9d3d2fc7b8fcda9caa0e90a5376efc2f16c8c84396",
       "list_url": "https://www3.jeed.go.jp/iwate/poly/zaishoku/2026/index3.html",
-      "raw_status": "受付中",
+      "raw_status": "受付終了",
       "schedule": "12/17(木), 18(金)",
       "start_date": "2026-12-17",
-      "status_category": "受付中",
+      "status_category": "受付終了",
       "title": "マシニングセンタ加工技術",
       "url": "https://www3.jeed.go.jp/iwate/poly/zaishoku/2026/3M421.html"
     },
