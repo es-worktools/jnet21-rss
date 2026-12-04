@@ -1,0 +1,37 @@
+name: Verify Municipality 0523 Chiyoda duplicate URLs
+
+on:
+  push:
+    branches: [verify/0523-chiyoda-duplicate-url-261204]
+    paths:
+      - scrape_municipality_0523_chiyoda.py
+      - tests/validate_municipality_0523_chiyoda.py
+      - .github/workflows/verify-municipality-0523-chiyoda.yml
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CHIYODA_BASE: 8a9829cab1718ed5f11d1e7198c20fa264cfcdd7
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install lxml
+      - name: Verify against the official list and baseline RSS
+        run: |
+          scraper=scrape_municipality_0523_chiyoda.py
+          git show "$CHIYODA_BASE:$scraper" > "$RUNNER_TEMP/chiyoda-main.py"
+          test "$(git hash-object municipality-0523-chiyoda.xml)" = 83efecb8ea1eed1cb693bca36cc74146dbe367c8
+          CHIYODA_MAIN_SCRAPER="$RUNNER_TEMP/chiyoda-main.py" python tests/validate_municipality_0523_chiyoda.py
+          git diff --exit-code -- municipality-0523-chiyoda.xml

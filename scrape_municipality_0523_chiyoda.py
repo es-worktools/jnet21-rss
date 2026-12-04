@@ -69,8 +69,12 @@ def parse_source(text,source_url,items):
         datetime(2000,int(month),int(day))  # Validate month/day, including February 29.
         url=urljoin(source_url,a.get('href').strip())
         if urlparse(url).netloc!=ALLOWED_DOMAIN or urlparse(url).scheme not in {'http','https'}: raise RuntimeError("Unexpected article URL")
-        if url in items: raise RuntimeError("Duplicate article URL in official list")
-        items[url]=(index,title,url,f'公式新着一覧の掲載日：{month}月{day}日（年の記載なし）')
+        row = (index, title, url, f'公式新着一覧の掲載日：{month}月{day}日（年の記載なし）')
+        if url in items:
+            if items[url][1:] != row[1:]:
+                raise RuntimeError(f"Conflicting article title or date for duplicate URL in official list: {url}")
+            continue
+        items[url] = row
 
 def main():
     items={}
