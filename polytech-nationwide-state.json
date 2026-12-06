@@ -15667,7 +15667,7 @@
     },
     "3dc743cdaf5311b3847bdb9b3721a12151daa7ed4ee38574ed02c9ab856c7daa": {
       "code": "1H040",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター新潟",
       "key": "3dc743cdaf5311b3847bdb9b3721a12151daa7ed4ee38574ed02c9ab856c7daa",
       "list_url": "https://www3.jeed.go.jp/niigata/poly/zaishoku/2026/index3.html",
@@ -17383,7 +17383,7 @@
     },
     "437788b8ce95615a6f2bbc336f99e71e1ef553623659eef63e57595ab2f24d2a": {
       "code": "4H211",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター愛媛",
       "key": "437788b8ce95615a6f2bbc336f99e71e1ef553623659eef63e57595ab2f24d2a",
       "list_url": "https://www3.jeed.go.jp/ehime/poly/seminar/2026/index3.html",
@@ -18332,7 +18332,7 @@
     },
     "478ff8394d7f42f9e2596ee4b9b96adc9968d4c9073f87681e1e8cce35a67cb3": {
       "code": "1M210",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター新潟",
       "key": "478ff8394d7f42f9e2596ee4b9b96adc9968d4c9073f87681e1e8cce35a67cb3",
       "list_url": "https://www3.jeed.go.jp/niigata/poly/zaishoku/2026/index3.html",
@@ -19086,7 +19086,7 @@
     },
     "4a1a085c70354202bbca3e3ddcbe99650d37bddc668c21d49ad80c31a5007119": {
       "code": "H201",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター奈良",
       "key": "4a1a085c70354202bbca3e3ddcbe99650d37bddc668c21d49ad80c31a5007119",
       "list_url": "https://www3.jeed.go.jp/nara/poly/zaishoku/2026/index3.html",
@@ -23389,7 +23389,7 @@
     },
     "5a846ae00ef4a0001be916275e079b463fdcb47e659b0c2e5d6c8c27c2ce77b2": {
       "code": "J301",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター加古川",
       "key": "5a846ae00ef4a0001be916275e079b463fdcb47e659b0c2e5d6c8c27c2ce77b2",
       "list_url": "https://www3.jeed.go.jp/kakogawa/poly/zaishoku/2026/index3.html",
@@ -37559,7 +37559,7 @@
     },
     "91cfc8b9d23034a5ab32c2971f60b0600d92a1d16f0e16ad3f33780c3b9b48c4": {
       "code": "5D403",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター石川",
       "key": "91cfc8b9d23034a5ab32c2971f60b0600d92a1d16f0e16ad3f33780c3b9b48c4",
       "list_url": "https://www3.jeed.go.jp/ishikawa/poly/zaishoku/2026/or3a63000000h1ou.html",
@@ -40978,7 +40978,7 @@
     },
     "a166c14b86a630253198c7da6054ca82f54317451c5632c8ca25296fb7d20b17": {
       "code": "1M032",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター熊本",
       "key": "a166c14b86a630253198c7da6054ca82f54317451c5632c8ca25296fb7d20b17",
       "list_url": "https://www3.jeed.go.jp/kumamoto/poly/zaishoku/index3.html",
