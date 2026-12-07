@@ -2,6 +2,16 @@
   "version": 1,
   "items": [
     {
+      "guid": "urn:hiroshima-yorozu:wp:970",
+      "title": "12/18（金）13:30～現役販売員が伝える『いい商品なのに、なぜ売れない？』",
+      "url": "https://www.yorozu-hiroshima.go.jp/onestop/seminar/20261218-eguchi/",
+      "published": null,
+      "categories": [
+        "ワンストップ・セミナー"
+      ],
+      "visible": true
+    },
+    {
       "guid": "urn:hiroshima-yorozu:wp:962",
       "title": "12/8（火）【満席】尾道しまなみ商工会出張相談会",
       "url": "https://www.yorozu-hiroshima.go.jp/onestop/seminar/20261208-onomichi-shimanami/",
