@@ -241,6 +241,29 @@ class RolloverTests(unittest.TestCase):
             self.generate(pages)
         self.assertEqual(self.output.read_bytes(), original)
 
+    def with_rows(self, current, previous=None):
+        pages = {**self.normal, 2027: (200, annual(self.module, 2027, current))}
+        if previous is not None:
+            pages[2026] = (200, annual(self.module, 2026, previous))
+        return pages
+
+    def record_transition(self, name, before, after, *, added=0, removed=0, retained=0):
+        diff = compare_rows(xml_items(before), xml_items(after))
+        parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
+        markers = [
+            node.text.removeprefix(self.module.RETENTION_COMMENT).split()
+            for node in ET.fromstring(after, parser=parser).findall("./channel/*")
+            if node.tag is ET.Comment and node.text.startswith(self.module.RETENTION_COMMENT)
+        ]
+        retained_guids = [guid for marker in markers for guid in marker]
+        self.assertEqual(len(markers), int(bool(retained)))
+        self.assertEqual((len(diff["added"]), len(diff["removed"]), len(retained_guids)), (added, removed, retained))
+        self.assertTrue(set(retained_guids) <= {entry[2] for entry in xml_items(before)} & {
+            entry[2] for entry in xml_items(after)
+        })
+        self.assertEqual(diff["item_changes_on_preserved_guid"], 0)
+        self.transition_diffs[name] = {**diff, "retained_guids": retained_guids}
+
     def test_jst_boundary_and_official_404(self):
         calls, data = self.generate(self.normal, BEFORE)
         self.assertEqual(calls, [self.module.BASE_URL + y for y in ("2025/", "2026/")])
@@ -264,6 +287,7 @@ class RolloverTests(unittest.TestCase):
         self.assertEqual(len(items), 30)
         self.assertEqual([i[0] for i in items[:2]], ["新着A", "新着B"])
         self.assertEqual(items[2:], existing[:28])
+        self.record_transition("normal_two_new", self.expected, updated, added=2, removed=2)
         _, repeated = self.generate({**self.normal, 2027: (200, annual(self.module, 2027, fixture))})
         self.assertEqual(repeated, updated)
 
@@ -351,17 +375,137 @@ class RolloverTests(unittest.TestCase):
 
     def test_guid_is_stable_after_reentry(self):
         original = xml_items(self.expected)
-        fixture = "".join(row("2027年01月01日", f"新着{i}", f"new-{i}.pdf") for i in range(30))
-        _, updated = self.generate({**self.normal, 2027: (200, annual(self.module, 2027, fixture))})
-        self.assertTrue(set(original).isdisjoint(xml_items(updated)))
-        reduced = row("2027年1月1日", "新着0", "new-0.pdf")
-        _, reentered = self.generate({**self.normal, 2027: (200, annual(self.module, 2027, reduced))})
-        self.assertEqual(xml_items(reentered), [xml_items(updated)[0]] + original[:29])
+        new_a = row("2027年01月02日", "公式記事A", "new-a.pdf")
+        new_b = row("2027年01月01日", "公式記事B", "new-b.pdf")
+        _, updated = self.generate(self.with_rows(new_a + new_b))
+        self.assertEqual(xml_items(updated)[2:], original[:28])
+        self.assertNotIn(original[28], xml_items(updated))
+        # Remove A for two observations so the previously evicted (still
+        # listed) article reenters only after the removal is accepted.
+        deleted = self.with_rows(new_b)
+        self.generate(deleted)
+        _, reentered = self.generate(deleted)
+        self.assertEqual(xml_items(reentered), [xml_items(updated)[1]] + original[:29])
+        self.record_transition("normal_eviction_reentry", updated, reentered, added=1, removed=1)
+        self.assertEqual(xml_items(reentered)[29][2], original[28][2])
 
-    def test_shrunken_combined_input_cannot_replace_existing_feed(self):
+    def test_shrunken_combined_input_keeps_eligible_existing_articles(self):
         previous = annual(self.module, 2026, row("2026年12月31日", "前年", "end.pdf"))
         current = annual(self.module, 2027, row("2027年01月01日", "新着", "new.pdf"))
-        self.assert_preserved_on_error({2026: (200, previous), 2027: (200, current)})
+        _, data = self.generate({2026: (200, previous), 2027: (200, current)})
+        self.assertEqual(xml_items(data)[2:], xml_items(self.expected)[:28])
+        self.record_transition("combined_below_30", self.expected, data, added=2, removed=2, retained=28)
+
+    def test_current_year_30_to_one_and_recovery(self):
+        rows = [row("2027年01月01日", f"新着{i}", f"new-{i}.pdf") for i in range(30)]
+        full = self.with_rows("".join(rows))
+        _, before = self.generate(full)
+        _, partial = self.generate(self.with_rows(rows[10]))
+        self.assertEqual(xml_items(partial), xml_items(before))
+        self.record_transition("current_30_to_1", before, partial, retained=29)
+        _, restored = self.generate(full)
+        self.assertEqual(restored, before)
+        self.record_transition("recovery_next_fetch", partial, restored)
+
+    def test_few_current_articles_partially_missing(self):
+        missing = row("2027年01月01日", "欠落するお知らせ", "missing.pdf")
+        live = row("2027年01月01日", "同日のお知らせ", "live.pdf")
+        _, before = self.generate(self.with_rows(missing + live))
+        _, partial = self.generate(self.with_rows(live))
+        self.assertEqual(xml_items(partial), xml_items(before))
+        self.record_transition("current_2_to_1", before, partial, retained=1)
+
+    def test_previous_year_partially_missing_with_new_article(self):
+        soup = BeautifulSoup(self.snapshots[2026], "html.parser", from_encoding="utf-8")
+        rows = soup.select("main#main article.news_article")
+        removed_href = rows[5].extract().select_one("a")["href"]
+        removed_url = urljoin(self.module.BASE_URL + "2026/", removed_href)
+        live = row("2027年01月01日", "先行掲載", "live.pdf")
+        fresh = row("2027年01月02日", "今回の新着", "fresh.pdf")
+        _, before = self.generate(self.with_rows(live))
+        pages = self.with_rows(live)
+        pages[2026] = (200, str(soup).encode("utf-8"))
+        _, partial = self.generate(pages)
+        self.assertEqual(xml_items(partial), xml_items(before))
+        self.record_transition("previous_year_missing", before, partial, retained=1)
+        _, restored = self.generate(self.with_rows(live))
+        self.assertEqual(restored, before)
+
+        pages = self.with_rows(fresh + live)
+        pages[2026] = (200, str(soup).encode("utf-8"))
+        _, partial = self.generate(pages)
+        self.assertEqual(xml_items(partial)[1:], xml_items(before)[:29])
+        diff_name = "previous_year_missing_with_new"
+        self.record_transition(diff_name, before, partial, added=1, removed=1, retained=1)
+        retained_guids = self.transition_diffs[diff_name]["retained_guids"]
+        self.assertEqual([item[1] for item in xml_items(partial) if item[2] in retained_guids], [removed_url])
+        _, restored = self.generate(self.with_rows(fresh + live))
+        self.assertEqual(xml_items(restored), xml_items(partial))
+        self.record_transition("previous_year_recovery", partial, restored)
+
+    def test_current_year_partially_missing_with_new_article(self):
+        omitted = row("2027年01月01日", "掲載済み", "missing.pdf")
+        live = row("2027年01月01日", "同日の掲載済み", "live.pdf")
+        fresh = row("2027年01月02日", "今回の新着", "fresh.pdf")
+        _, before = self.generate(self.with_rows(omitted + live))
+        _, partial = self.generate(self.with_rows(fresh + live))
+        self.assertEqual(xml_items(partial)[1:], xml_items(before)[:29])
+        self.record_transition("current_missing_with_new", before, partial, added=1, removed=1, retained=1)
+
+    def test_persistent_removal_expires_without_stopping_generation(self):
+        previous = row("2026年12月31日", "前年の唯一の記事", "old.pdf")
+        live = row("2027年01月01日", "残る記事", "live.pdf")
+        deleted = row("2027年01月02日", "削除される記事", "removed.pdf")
+        self.output.unlink()
+        _, before = self.generate(self.with_rows(deleted + live, previous))
+        _, grace = self.generate(self.with_rows(live, previous))
+        self.assertEqual(xml_items(grace), xml_items(before))
+        self.record_transition("official_removal_first_observation", before, grace, retained=1)
+        self.assert_preserved_on_error({2026: (200, annual(self.module, 2026, previous)), 2027: (503, b"error")})
+        _, after = self.generate(self.with_rows(live, previous))
+        self.assertEqual(xml_items(after), xml_items(before)[1:])
+        self.record_transition("official_removal_second_observation", grace, after, removed=1)
+        _, repeated = self.generate(self.with_rows(live, previous))
+        self.assertEqual(repeated, after)
+
+    def test_same_url_different_date_and_content_is_new(self):
+        href = "/assets/reused.pdf"
+        old = row("2027年01月01日", "当初の募集", href)
+        live = row("2027年01月01日", "別の記事", "live.pdf")
+        fresh = row("2027年01月02日", "次回の募集", href)
+        _, before = self.generate(self.with_rows(old + live))
+        _, after = self.generate(self.with_rows(fresh + old + live))
+        items = xml_items(after)
+        self.assertEqual(items[1:], xml_items(before)[:29])
+        self.assertEqual(items[0][1], items[1][1])
+        self.assertNotEqual(items[0][2], items[1][2])
+        self.record_transition("same_url_new_post", before, after, added=1, removed=1)
+        _, partial = self.generate(self.with_rows(fresh + live))
+        self.assertEqual(xml_items(partial), items)
+        self.record_transition("same_url_old_post_missing", after, partial, retained=1)
+
+    def test_title_and_pdf_size_corrections_replace_same_day_item(self):
+        for label, old, updated in (
+            ("title", "訂正前のタイトル", "訂正後のタイトル"),
+            ("pdf_size", "資料（PDF：130.6KB）", "資料（PDF：132.3KB）"),
+        ):
+            with self.subTest(label=label):
+                self.output.write_bytes(self.baseline)
+                href = "/assets/document.pdf"
+                _, before = self.generate(self.with_rows(row("2027年01月01日", old, href)))
+                _, after = self.generate(self.with_rows(row("2027年01月01日", updated, href)))
+                self.assertEqual(xml_items(after)[1:], xml_items(before)[1:])
+                title, url, guid = xml_items(after)[0]
+                self.assertEqual(title, updated)
+                self.assertEqual(guid, legacy_guid(self.module.GUID_PREFIX, "2027年01月01日", title, url))
+                self.record_transition(f"{label}_correction", before, after, added=1, removed=1)
+
+    def test_unverifiable_missing_guid_preserves_existing_bytes(self):
+        old = row("2027年01月01日", "既刊", "existing.pdf")
+        _, before = self.generate(self.with_rows(old))
+        guid = xml_items(before)[0][2]
+        self.output.write_bytes(before.replace(guid.encode(), (self.module.GUID_PREFIX + "0" * 64).encode()))
+        self.assert_preserved_on_error(self.with_rows(row("2027年01月02日", "新着", "new.pdf")), ValueError)
 
 
 def validate(module, snapshots, output):
@@ -427,11 +571,13 @@ def validate(module, snapshots, output):
     RolloverTests.baseline = baseline
     RolloverTests.expected = expected
     RolloverTests.snapshots = snapshots_by_year
+    RolloverTests.transition_diffs = {}
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(RolloverTests)
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     if not result.wasSuccessful():
         raise SystemExit(1)
     report["fixed_cases"] = result.testsRun
+    report["transition_diffs"] = RolloverTests.transition_diffs
 
     history = compare_history(module, current_entries)
     assert not history["non_padded_dates"] and not history["unresolved_date"], f"{feed}: history date needs review"
@@ -447,6 +593,12 @@ def validate(module, snapshots, output):
             f"same-URL GUID changes={len(diff['same_url_guid_changes'])}, reordered={len(diff['reordered'])}"
         )
     print(f"{feed} RSS bytes: { {key: value for key, value in report['rss'].items() if isinstance(value, bool)} }")
+    for name, diff in report["transition_diffs"].items():
+        print(
+            f"{feed} {name}: {diff['before']}->{diff['after']}, kept={diff['guid_preserved']}, "
+            f"new={len(diff['added'])}, removed={len(diff['removed'])}, retained={len(diff['retained_guids'])}, "
+            f"same-URL GUID changes={len(diff['same_url_guid_changes'])}, reordered={len(diff['reordered'])}"
+        )
     print(
         f"{feed} history: {history['rss_versions']} versions, {history['distinct_items']} distinct items, "
         f"{history['guid_preserved']} kept, {len(history['source_title_edits'])} source edits, "

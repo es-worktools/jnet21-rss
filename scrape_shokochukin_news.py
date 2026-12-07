@@ -2,6 +2,7 @@ import hashlib
 import os
 import re
 import tempfile
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -23,6 +24,7 @@ LIMIT = 30
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 DATE_PATTERN = re.compile(r"(20\d{2})年(\d{1,2})月(\d{1,2})日")
 NOT_FOUND_TITLE = "お探しのページが見つかりませんでした | 商工中金"
+RETENTION_COMMENT = "shokochukin-retained "
 
 
 @dataclass(frozen=True)
@@ -119,12 +121,79 @@ def fetch_annual_page(year, get, *, allow_unpublished=False):
     return articles, soup
 
 
-def render_rss(articles, source_url):
+def recover_article(guid, title, url, years):
+    # RSS has no pubDate. Check the original date/title/URL hash before
+    # using a missing item's publication date for ranking or replacement.
+    for year in years:
+        day = date(year, 1, 1)
+        while day.year == year:
+            article = Article(day, title, url)
+            if article.guid == guid:
+                return article
+            day += timedelta(days=1)
+    raise ValueError(f"Cannot verify publication date of existing GUID: {guid}")
+
+
+def select_articles(articles, existing_items, previously_retained, year, source_year):
+    official = {article.guid: article for article in articles}
+    old_guids = {item.findtext("guid", "") for item in existing_items}
+    if len(old_guids) != len(existing_items):
+        raise ValueError("Existing RSS contains duplicate GUIDs")
+
+    years = sorted({year - 1, year, source_year - 1, source_year})
+    old = []
+    for item in existing_items:
+        guid = item.findtext("guid", "")
+        title = item.findtext("title", "")
+        url = item.findtext("link", "")
+        if not title or not url or not re.fullmatch(GUID_PREFIX + r"[0-9a-f]{64}", guid):
+            raise ValueError(f"Invalid existing RSS item: {guid}")
+        article = official.get(guid)
+        if article is None:
+            article = recover_article(guid, title, url, years)
+        elif (article.title, article.url) != (title, url):
+            raise ValueError(f"Existing GUID has conflicting identity: {guid}")
+        old.append((guid, article))
+
+    missing = [(guid, article) for guid, article in old if guid not in official]
+    missing_at = Counter((a.published, a.url) for _, a in missing)
+    new_at = Counter(
+        (article.published, article.url) for guid, article in official.items() if guid not in old_guids
+    )
+    ranked = list(official.values())
+    retained = set()
+    for index, (guid, article) in enumerate(old):
+        if guid in official or guid in previously_retained or article.published.year < year - 1:
+            continue
+        identity = article.published, article.url
+        if missing_at[identity] == new_at[identity] == 1:
+            # A same-date, same-URL one-to-one update replaces the old title.
+            continue
+
+        # Keep the old same-day order where the next live item provides
+        # an anchor, while preserving the relative order of live entries.
+        following = next(
+            (later for key, later in old[index + 1:] if key in official and later.published == article.published),
+            None,
+        )
+        position = len(ranked) if following is None else ranked.index(following)
+        ranked.insert(position, article)
+        retained.add(guid)
+
+    selected = sorted(ranked, key=lambda article: article.published, reverse=True)[:LIMIT]
+    return selected, [article.guid for article in selected if article.guid in retained]
+
+
+def render_rss(articles, source_url, retained=()):
     rss = ET.Element("rss", version="2.0")
     channel = ET.SubElement(rss, "channel")
     ET.SubElement(channel, "title").text = FEED_TITLE
     ET.SubElement(channel, "link").text = source_url
     ET.SubElement(channel, "description").text = FEED_TITLE
+    if retained:
+        # Persist one observation in the feed itself, without adding RSS items
+        # or requiring the existing workflow to publish a separate state file.
+        channel.append(ET.Comment(RETENTION_COMMENT + " ".join(retained)))
     for article in articles:
         item = ET.SubElement(channel, "item")
         ET.SubElement(item, "title").text = article.title
@@ -144,14 +213,22 @@ def generate(output=OUTPUT_FILE, *, now=None, get=None):
 
     existing = output.read_bytes() if output.exists() else None
     existing_source = ""
-    existing_count = 0
+    existing_items = []
+    previously_retained = set()
+    source_year = year
     if existing is not None:
-        rss = ET.fromstring(existing)
+        parser = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))
+        rss = ET.fromstring(existing, parser=parser)
         existing_source = rss.findtext("./channel/link", "")
-        existing_count = len(rss.findall("./channel/item"))
-        initial_empty_feed = existing_source == BASE_URL and existing_count == 0
+        existing_items = rss.findall("./channel/item")
+        initial_empty_feed = existing_source == BASE_URL and not existing_items
         if not initial_empty_feed and not re.fullmatch(re.escape(BASE_URL) + r"20\d{2}/", existing_source):
             raise ValueError(f"{output}: existing feed has an unexpected annual URL")
+        if not initial_empty_feed:
+            source_year = int(existing_source.removeprefix(BASE_URL).rstrip("/"))
+        for child in rss.findall("./channel/*"):
+            if child.tag is ET.Comment and child.text and child.text.startswith(RETENTION_COMMENT):
+                previously_retained.update(child.text.removeprefix(RETENTION_COMMENT).split())
 
     previous, previous_page = fetch_annual_page(year - 1, get)
     advertised = any(
@@ -164,12 +241,8 @@ def generate(output=OUTPUT_FILE, *, now=None, get=None):
     current, _ = fetch_annual_page(year, get, allow_unpublished=not published_before)
     source_url = current_url if current else previous_url
 
-    unique = dict.fromkeys(current + previous)
-    selected = sorted(unique, key=lambda article: article.published, reverse=True)[:LIMIT]
-    if not selected or len(selected) < existing_count:
-        raise ValueError(f"{output}: new feed would shrink from {existing_count} to {len(selected)} items")
-
-    data = render_rss(selected, source_url)
+    selected, retained = select_articles(current + previous, existing_items, previously_retained, year, source_year)
+    data = render_rss(selected, source_url, retained)
     if data != existing:
         with tempfile.NamedTemporaryFile(dir=output.parent, delete=False) as handle:
             temporary = Path(handle.name)
@@ -178,7 +251,10 @@ def generate(output=OUTPUT_FILE, *, now=None, get=None):
             os.replace(temporary, output)
         finally:
             temporary.unlink(missing_ok=True)
-    print(f"{output}: {year}={len(current)}, {year - 1}={len(previous)}, RSS={len(selected)} [{source_url}]")
+    print(
+        f"{output}: {year}={len(current)}, {year - 1}={len(previous)}, "
+        f"RSS={len(selected)}, retained={len(retained)} [{source_url}]"
+    )
 
 
 if __name__ == "__main__":
