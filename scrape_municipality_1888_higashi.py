@@ -5,19 +5,30 @@ import hashlib, json, re, sys, threading
 from html import escape
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
-from email.utils import format_datetime
+from email.utils import format_datetime, parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urljoin, urlparse, urlunparse
 from urllib.request import Request, urlopen
-from xml.etree.ElementTree import Element, SubElement, ElementTree
+from xml.etree.ElementTree import Element, SubElement, ElementTree, fromstring, parse, tostring
 from lxml import html
 
 HOST = 'www.vill.higashi.okinawa.jp'
 BASE = 'https://' + HOST + '/'
 TITLE = '1888_【GH】沖縄県東村 新着情報'
 OUTPUT = 'municipality-1888-higashi.xml'
+RSS_LIMIT = 100
 JST = timezone(timedelta(hours=9))
 SCOPE = ['oshirase', 'boshuu', 'sangyo_shigoto', 'hojokin_joseikin', 'boshuosagasu']
+
+# The village exposed this specific replacement before its scheduled release.
+NURSERY_SOURCES = {
+    BASE + 'oshirase/3047.html': {BASE + 'index.tree.json#oshirase'},
+    BASE + 'boshuu/3048.html': {BASE + 'index.tree.json#boshuu', BASE + 'index.update.json'},
+}
+NURSERY_CANONICAL = BASE + 'soshikikarasagasu/fukushihokenka/2/higashi_hoiku/355.html'
+NURSERY_RELEASE = datetime(2026, 12, 17, 7, tzinfo=JST)
+NURSERY_TITLE = '令和9年度保育所入所申込・受付について'
+NURSERY_PREVIOUS_DATE = datetime(2025, 12, 15, tzinfo=JST)
 
 def norm(s):
     return re.sub(r'\s+', ' ', s or '').strip()
@@ -28,7 +39,7 @@ def safe(url):
         raise RuntimeError('Unexpected official URL: ' + url)
     return urlunparse(('https', HOST, p.path, p.params, p.query, ''))
 
-def parse_article(raw, row):
+def parse_article(raw, row, *, checked_at=None, nursery_release_confirmed=False):
     doc = html.fromstring(raw)
     titles = doc.xpath('//*[@id="contents"]/h1')
     dates = doc.xpath('//*[@id="contents"]//p[contains(concat(" ",normalize-space(@class)," ")," update ")]')
@@ -46,7 +57,14 @@ def parse_article(raw, row):
     if not match:
         raise RuntimeError('Official update date missing: ' + row['url'])
     date = datetime(*map(int, match.groups()), tzinfo=JST)
-    if date > datetime.now(JST):
+    checked_at = checked_at or datetime.now(JST)
+    nursery_pending = (
+        checked_at < NURSERY_RELEASE
+        and (row['url'] in NURSERY_SOURCES or row['url'] == NURSERY_CANONICAL)
+        and title == NURSERY_TITLE
+        and date.date() == NURSERY_RELEASE.date()
+    )
+    if (date > checked_at or nursery_pending) and not (nursery_pending and nursery_release_confirmed):
         raise RuntimeError('Future update date: ' + row['url'])
     body_node = bodies[0]
     for element in body_node.xpath('.//script|.//style|.//aside|.//*[contains(concat(" ",normalize-space(@class)," ")," toiawase ")]'):
@@ -64,7 +82,32 @@ def parse_article(raw, row):
     canonical = safe(urljoin(row['url'], canonical[0])) if len(canonical) == 1 else row['url']
     return dict(row, title=title, date=date.isoformat(), date_basis='official individual page update date (date only, JST)', body=body, image_only=image_only, images=images, canonical_url=canonical)
 
+def retain_previous_nursery_item():
+    items = [
+        item for item in parse(OUTPUT).findall('./channel/item')
+        if NURSERY_CANONICAL in (item.findtext('guid'), item.findtext('link'))
+    ]
+    if len(items) != 1:
+        raise RuntimeError('Expected one previous nursery RSS item; RSS preserved')
+    item = items[0]
+    guid = item.find('guid')
+    if (
+        guid is None or guid.text != NURSERY_CANONICAL or guid.get('isPermaLink') != 'true'
+        or item.findtext('link') != NURSERY_CANONICAL
+        or item.findtext('title') != '令和8年度保育所入所申込・受付について'
+        or not item.findtext('description')
+    ):
+        raise RuntimeError('Previous nursery RSS item did not match; RSS preserved')
+    date = parsedate_to_datetime(item.findtext('pubDate'))
+    if date != NURSERY_PREVIOUS_DATE:
+        raise RuntimeError('Previous nursery RSS item date did not match; RSS preserved')
+    return dict(
+        url=NURSERY_CANONICAL, title=item.findtext('title'), date=date.isoformat(),
+        retained_rss_item=tostring(item, encoding='unicode'),
+    )
+
 def collect(evidence):
+    checked_at = datetime.now(JST)
     lock = threading.Lock()
     requests = []
     evidence['requests'] = requests
@@ -184,8 +227,19 @@ def collect(evidence):
         if not expected or expected != actual:
             raise RuntimeError('HTML/JSON listing disagreement: ' + scope)
     evidence['candidates'] = list(candidates.values())
+    nursery_release_confirmed = all(
+        url in candidates
+        and candidates[url]['title'] == NURSERY_TITLE
+        and candidates[url]['json_dates'] == [NURSERY_RELEASE.isoformat()]
+        and sources.issubset(candidates[url]['sources'])
+        for url, sources in NURSERY_SOURCES.items()
+    )
+
     def article(row):
-        return parse_article(fetch(row['url']), row)
+        return parse_article(
+            fetch(row['url']), row,
+            checked_at=checked_at, nursery_release_confirmed=nursery_release_confirmed,
+        )
     rows, errors = [], []
     def checked(row):
         try:
@@ -235,12 +289,31 @@ def collect(evidence):
             prev['sources'] = sorted(set(prev['sources'] + row['sources']))
         else:
             merged[key] = dict(row, url=key, aliases=[row['url']])
+    if nursery_release_confirmed and checked_at < NURSERY_RELEASE:
+        nursery = merged.pop(NURSERY_CANONICAL, None)
+        if (
+            nursery is None or not set(NURSERY_SOURCES).issubset(nursery['aliases'])
+            or nursery['title'] != NURSERY_TITLE
+            or datetime.fromisoformat(nursery['date']).date() != NURSERY_RELEASE.date()
+        ):
+            raise RuntimeError('Scheduled nursery article verification failed; RSS preserved')
+        previous_key = (NURSERY_PREVIOUS_DATE.isoformat(), NURSERY_CANONICAL)
+        newer = sum((row['date'], row['url']) > previous_key for row in merged.values())
+        retained_guid = None
+        if newer < RSS_LIMIT:
+            merged[NURSERY_CANONICAL] = retain_previous_nursery_item()
+            retained_guid = NURSERY_CANONICAL
+        evidence['deferred_nursery'] = {
+            'canonical_url': NURSERY_CANONICAL, 'aliases': nursery['aliases'],
+            'release_at': NURSERY_RELEASE.isoformat(), 'retained_guid': retained_guid,
+        }
+
     allrows = sorted(merged.values(), key=lambda r: (r['date'], r['url']), reverse=True)
     if len(allrows) < 20:
         raise RuntimeError('Too few articles; RSS preserved')
     evidence['all_articles'] = allrows
-    evidence['output_articles'] = allrows[:100]
-    return allrows[:100]
+    evidence['output_articles'] = allrows[:RSS_LIMIT]
+    return evidence['output_articles']
 
 def main():
     evidence = {'checked_at': datetime.now(JST).isoformat(), 'status': 'running'}
@@ -252,6 +325,9 @@ def main():
         SubElement(channel, 'link').text = BASE
         SubElement(channel, 'description').text = TITLE + '（新着・お知らせ・募集・産業仕事・補助金を統合）'
         for row in rows:
+            if 'retained_rss_item' in row:
+                channel.append(fromstring(row['retained_rss_item']))
+                continue
             item = SubElement(channel, 'item')
             SubElement(item, 'title').text = row['title']
             SubElement(item, 'link').text = row['url']
@@ -266,6 +342,8 @@ def main():
         ElementTree(rss).write(temp, encoding='utf-8', xml_declaration=True)
         temp.replace(out)
         evidence['status'] = 'success'
+        if 'deferred_nursery' in evidence:
+            print(json.dumps({'deferred_nursery': evidence['deferred_nursery']}))
         print(json.dumps({'items': len(rows), 'candidates': len(evidence['candidates']), 'canonical_articles': len(evidence['all_articles']), 'requests': len(evidence['requests'])}))
     except Exception as error:
         evidence.update(status='failed', error=repr(error))
