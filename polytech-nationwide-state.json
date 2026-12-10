@@ -405,14 +405,14 @@
     },
     "02355c27e9513a643e8dcdcb030c86cdf01993655c61cada7d60a69f251ef91e": {
       "code": "M1094",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター中部",
       "key": "02355c27e9513a643e8dcdcb030c86cdf01993655c61cada7d60a69f251ef91e",
       "list_url": "https://www3.jeed.go.jp/aichi/poly/zaishoku/bango.html",
-      "raw_status": "残りわずか",
+      "raw_status": "キャンセル待ち",
       "schedule": "1月19日,20日,21日",
       "start_date": "2027-01-19",
-      "status_category": "残りわずか",
+      "status_category": "キャンセル待ち",
       "title": "３次元ＣＡＤを活用したソリッドモデリング技術",
       "url": "https://www3.jeed.go.jp/aichi/poly/zaishoku/bango.html"
     },
@@ -5735,7 +5735,7 @@
     },
     "16c89cef1a2ca9f4c6f143eabaa6477f94ce2a6a5187c6bbc631e54f96a77da9": {
       "code": "7D103",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター大分",
       "key": "16c89cef1a2ca9f4c6f143eabaa6477f94ce2a6a5187c6bbc631e54f96a77da9",
       "list_url": "https://www3.jeed.go.jp/oita/poly/zaishoku/2026/index3.html",
@@ -6662,10 +6662,10 @@
       "facility": "ポリテクセンター中部",
       "key": "1a530a347c4b799109ce8408fd658c7e3525045f94751ad2afe1d04c691d6b04",
       "list_url": "https://www3.jeed.go.jp/aichi/poly/zaishoku/bango.html",
-      "raw_status": "キャンセル待ち",
+      "raw_status": "受付終了しました",
       "schedule": "12月23日,24日",
       "start_date": "2026-12-23",
-      "status_category": "キャンセル待ち",
+      "status_category": "受付終了",
       "title": "【日程追加しました】 ＰＬＣ制御の応用技術",
       "url": "https://www3.jeed.go.jp/aichi/poly/zaishoku/bango.html"
     },
@@ -9518,14 +9518,14 @@
     },
     "24deb14a7cc7c6e04ff121591c9ce8f8bed0396634dfaa8a71bde355db963dab": {
       "code": "E5041",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター滋賀",
       "key": "24deb14a7cc7c6e04ff121591c9ce8f8bed0396634dfaa8a71bde355db963dab",
       "list_url": "https://www3.jeed.go.jp/shiga/poly/zaishoku/2026/index3.html",
-      "raw_status": "残席僅少",
+      "raw_status": "受付終了",
       "schedule": "12/10,11",
       "start_date": "2026-12-10",
-      "status_category": "残りわずか",
+      "status_category": "受付終了",
       "title": "センサ回路の設計技術",
       "url": "https://www3.jeed.go.jp/shiga/poly/zaishoku/2026/E5041.html"
     },
@@ -10402,7 +10402,7 @@
     },
     "28b316581624922c56e28941edcad679b8698abeb599fcab3f76f5ab979d541e": {
       "code": "E2301",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター茨城",
       "key": "28b316581624922c56e28941edcad679b8698abeb599fcab3f76f5ab979d541e",
       "list_url": "https://www3.jeed.go.jp/ibaraki/poly/zaishoku/2026/index3.html",
@@ -12079,14 +12079,14 @@
     },
     "2fa6a9ac30005b482b99dd25c0beaec82a242aa324818b0ea83dbc412ff42240": {
       "code": "E5092",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター滋賀",
       "key": "2fa6a9ac30005b482b99dd25c0beaec82a242aa324818b0ea83dbc412ff42240",
       "list_url": "https://www3.jeed.go.jp/shiga/poly/zaishoku/2026/index3.html",
-      "raw_status": "受付中",
+      "raw_status": "受付終了",
       "schedule": "12/9,10",
       "start_date": "2026-12-09",
-      "status_category": "受付中",
+      "status_category": "受付終了",
       "title": "シーケンス制御による電動機制御技術",
       "url": "https://www3.jeed.go.jp/shiga/poly/zaishoku/2026/E5092.html"
     },
@@ -12755,14 +12755,14 @@
     },
     "323c560e95db6751fab84cc7b888169ee87df5190d52884cc46cc615a383b730": {
       "code": "M4022",
-      "eligible": false,
+      "eligible": true,
       "facility": "ポリテクセンター中部",
       "key": "323c560e95db6751fab84cc7b888169ee87df5190d52884cc46cc615a383b730",
       "list_url": "https://www3.jeed.go.jp/aichi/poly/zaishoku/bango.html",
-      "raw_status": "キャンセル待ち",
+      "raw_status": "残りわずか",
       "schedule": "2月16日,17日,18日",
       "start_date": "2027-02-16",
-      "status_category": "キャンセル待ち",
+      "status_category": "残りわずか",
       "title": "油圧システムの解析と効率的運用・保全技術",
       "url": "https://www3.jeed.go.jp/aichi/poly/zaishoku/bango.html"
     },
@@ -21218,7 +21218,7 @@
     },
     "524db166caccf2b8c9110bb3d64259c7fa0cda414f88f84f95038f9de9c2da01": {
       "code": "EA301",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター群馬",
       "key": "524db166caccf2b8c9110bb3d64259c7fa0cda414f88f84f95038f9de9c2da01",
       "list_url": "https://www3.jeed.go.jp/gunma/poly/zaishoku/2026/index3.html",
@@ -22622,7 +22622,7 @@
     },
     "57d90cdf8c6557c8089f940f9af1ee6390a70f2b23ddde573d54d399f6739d19": {
       "code": "M0052",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター茨城",
       "key": "57d90cdf8c6557c8089f940f9af1ee6390a70f2b23ddde573d54d399f6739d19",
       "list_url": "https://www3.jeed.go.jp/ibaraki/poly/zaishoku/2026/index3.html",
@@ -24273,14 +24273,14 @@
     },
     "5e9c32b1a89c30702ffab0e4fac1162393ba78e224f2a40d9edbf596ceddf67c": {
       "code": "123-1",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター栃木",
       "key": "5e9c32b1a89c30702ffab0e4fac1162393ba78e224f2a40d9edbf596ceddf67c",
       "list_url": "https://www3.jeed.go.jp/tochigi/poly/zaishoku/index3.html",
-      "raw_status": "受付中",
+      "raw_status": "受付終了",
       "schedule": "2027/1/12,13,14,15",
       "start_date": "2027-01-12",
-      "status_category": "受付中",
+      "status_category": "受付終了",
       "title": "ＮＣ旋盤プログラミング技術",
       "url": "https://www3.jeed.go.jp/tochigi/poly/zaishoku/2026/123-1.html"
     },
@@ -27133,7 +27133,7 @@
     },
     "685231ccd64a02d35ed607f5bbb87752e74c8cf7485c02c9a7eedaef64f9acae": {
       "code": "M251",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター加古川",
       "key": "685231ccd64a02d35ed607f5bbb87752e74c8cf7485c02c9a7eedaef64f9acae",
       "list_url": "https://www3.jeed.go.jp/kakogawa/poly/zaishoku/2026/index3.html",
@@ -28641,7 +28641,7 @@
     },
     "6dee574684dbf51dc8714916712db4f385bede9ea57d61bd69a10c17b284ccdc": {
       "code": "SZ041",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター群馬",
       "key": "6dee574684dbf51dc8714916712db4f385bede9ea57d61bd69a10c17b284ccdc",
       "list_url": "https://www3.jeed.go.jp/gunma/poly/zaishoku/2026/index3.html",
@@ -30422,14 +30422,14 @@
     },
     "75397993061a3e31ecf73c1c6bdd09580cbd733fe19f39feea49ec942001e591": {
       "code": "5M072",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター長崎",
       "key": "75397993061a3e31ecf73c1c6bdd09580cbd733fe19f39feea49ec942001e591",
       "list_url": "https://www3.jeed.go.jp/nagasaki/poly/zaishoku/2026/index3.html",
-      "raw_status": "受付中",
+      "raw_status": "中止",
       "schedule": "1/19(火),20(水),21(木)",
       "start_date": "2027-01-19",
-      "status_category": "受付中",
+      "status_category": "中止",
       "title": "製造業における実践的生産管理",
       "url": "https://www3.jeed.go.jp/nagasaki/poly/zaishoku/2026/5M072.html"
     },
@@ -31810,19 +31810,6 @@
       "status_category": "受付中",
       "title": "工具研削実践技術（ドリル研削編）",
       "url": "https://www3.jeed.go.jp/shiga/poly/zaishoku/2026/M9112.html"
-    },
-    "7b4e7bc242f73736ff6c2ff2f58b7c0924a7d4fb2cf0f989a53c1131b0d32786": {
-      "code": "5M128",
-      "eligible": true,
-      "facility": "ポリテクセンター鹿児島",
-      "key": "7b4e7bc242f73736ff6c2ff2f58b7c0924a7d4fb2cf0f989a53c1131b0d32786",
-      "list_url": "https://www3.jeed.go.jp/kagoshima/poly/zaishoku/2026/index3.html",
-      "raw_status": "受付中",
-      "schedule": "12/15(火)、12/16(水)、12/17(木)",
-      "start_date": "2026-12-15",
-      "status_category": "受付中",
-      "title": "フライス盤加工技術",
-      "url": "https://www3.jeed.go.jp/kagoshima/poly/zaishoku/2026/5M128.html"
     },
     "7b54d6f1d05e4f48518a515c6dd07ac48530b6b4d7a456fc8445347cffe0ed56": {
       "code": "M040B",
@@ -35479,7 +35466,7 @@
     },
     "8a7f267c465a18be96721794f143edd293296747f139383038a398eff76253a3": {
       "code": "1D711",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター福岡",
       "key": "8a7f267c465a18be96721794f143edd293296747f139383038a398eff76253a3",
       "list_url": "https://www3.jeed.go.jp/fukuoka/poly/zaishoku/2026/index3.html",
@@ -36454,7 +36441,7 @@
     },
     "8e95647f5a7c8332c1c57d2f5445f5bdafe6154ea6242beb44a1241ab01ec309": {
       "code": "IEC11",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンターいわき",
       "key": "8e95647f5a7c8332c1c57d2f5445f5bdafe6154ea6242beb44a1241ab01ec309",
       "list_url": "https://www3.jeed.go.jp/iwaki/poly/zaishoku/2026/index3.html",
@@ -40523,7 +40510,7 @@
     },
     "9f6c99547cacf37f28b3026016d47292f73528a0685de4b9533afb9454b13939": {
       "code": "MD032",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター群馬",
       "key": "9f6c99547cacf37f28b3026016d47292f73528a0685de4b9533afb9454b13939",
       "list_url": "https://www3.jeed.go.jp/gunma/poly/zaishoku/2026/index3.html",
@@ -48024,7 +48011,7 @@
     },
     "bdfbbc92d3b099450ceba599f8d50de47a854da0528fdad090366e963d15f8c9": {
       "code": "2D005",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター米子",
       "key": "bdfbbc92d3b099450ceba599f8d50de47a854da0528fdad090366e963d15f8c9",
       "list_url": "https://www3.jeed.go.jp/yonago/poly/zaishoku/index3.html",
@@ -56591,7 +56578,7 @@
     },
     "dfc7ff2bf629af13ca3d8c1098f6fb6d10d93b1633763c01970e136cf5cc815e": {
       "code": "E001F",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター埼玉",
       "key": "dfc7ff2bf629af13ca3d8c1098f6fb6d10d93b1633763c01970e136cf5cc815e",
       "list_url": "https://www3.jeed.go.jp/saitama/poly/worker/seminar/2026/index_month.html",
@@ -57154,7 +57141,7 @@
       "facility": "ポリテクセンター滋賀",
       "key": "e1f96f619d82c2421cf5765a35e8944fdd52c3fe7a5780c455b346e31a5324b8",
       "list_url": "https://www3.jeed.go.jp/shiga/poly/zaishoku/2026/index3.html",
-      "raw_status": "受付終了",
+      "raw_status": "終了",
       "schedule": "12/3,4",
       "start_date": "2026-12-03",
       "status_category": "受付終了",
@@ -58008,7 +57995,7 @@
     },
     "e592be9a9df029e13b77203832a94142c3e60cfa063f44259a05b975d845e446": {
       "code": "YMB72",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター山形",
       "key": "e592be9a9df029e13b77203832a94142c3e60cfa063f44259a05b975d845e446",
       "list_url": "https://www3.jeed.go.jp/yamagata/poly/zaishoku/2026/2026/index3.html",
@@ -58970,14 +58957,14 @@
     },
     "e8de2a7dafcef6d9837ce822f8f3289443a90b3a2711ea6cddf69a55c47bee47": {
       "code": "3D012",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター宮崎",
       "key": "e8de2a7dafcef6d9837ce822f8f3289443a90b3a2711ea6cddf69a55c47bee47",
       "list_url": "https://www3.jeed.go.jp/miyazaki/poly/zaishoku/index3.html",
-      "raw_status": "受付中",
+      "raw_status": "受付終了",
       "schedule": "令和8年12月19日（土）、12月20日（日）",
       "start_date": "2026-12-19",
-      "status_category": "受付中",
+      "status_category": "受付終了",
       "title": "ＰＬＣ制御の回路技術＜コンベア編＞",
       "url": "https://www3.jeed.go.jp/miyazaki/poly/zaishoku/copy_of_2026_A401-006-A_2.html"
     },
@@ -59117,10 +59104,10 @@
       "facility": "ポリテクセンター中部",
       "key": "e9d02a5d716d62b526d3b80f4cdbc3dfcff9172e9988956cbdd3f198b15ebe32",
       "list_url": "https://www3.jeed.go.jp/aichi/poly/zaishoku/bango.html",
-      "raw_status": "キャンセル待ち",
+      "raw_status": "受付終了しました",
       "schedule": "12月22日,23日",
       "start_date": "2026-12-22",
-      "status_category": "キャンセル待ち",
+      "status_category": "受付終了",
       "title": "ディジタル回路のＥＭＣ実践技術",
       "url": "https://www3.jeed.go.jp/aichi/poly/zaishoku/bango.html"
     },
@@ -60166,13 +60153,13 @@
     },
     "ee1bb47ae1c0778e73de4c6fcdeaf8dcf794cba7b027dda930ab736a64a4ebe9": {
       "code": "MA231",
-      "eligible": false,
+      "eligible": true,
       "facility": "ポリテクセンター群馬",
       "key": "ee1bb47ae1c0778e73de4c6fcdeaf8dcf794cba7b027dda930ab736a64a4ebe9",
       "list_url": "https://www3.jeed.go.jp/gunma/poly/zaishoku/2026/index3.html",
       "raw_status": "お問い合わせ下さい",
-      "schedule": "2026/11/18(水),19(木)",
-      "start_date": "2026-11-18",
+      "schedule": "2027/1/28(木),29(金)",
+      "start_date": "2027-01-28",
       "status_category": "お問い合わせ",
       "title": "設計者ＣＡＥを活用した機構解析＜SWMotion編＞",
       "url": "https://www3.jeed.go.jp/gunma/poly/zaishoku/2026/MA231.html"
@@ -62259,14 +62246,14 @@
     },
     "f57cfe9ea8661f82ffb05833a14a145a2598ac57fcc1a85d34c86f8469293559": {
       "code": "M1363",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター中部",
       "key": "f57cfe9ea8661f82ffb05833a14a145a2598ac57fcc1a85d34c86f8469293559",
       "list_url": "https://www3.jeed.go.jp/aichi/poly/zaishoku/bango.html",
-      "raw_status": "残りわずか",
+      "raw_status": "受付終了しました",
       "schedule": "12月22日,23日,24日",
       "start_date": "2026-12-22",
-      "status_category": "残りわずか",
+      "status_category": "受付終了",
       "title": "２次元ＣＡＤによる機械製図技術",
       "url": "https://www3.jeed.go.jp/aichi/poly/zaishoku/bango.html"
     },
@@ -65428,6 +65415,24 @@
     "ポリテクセンター鹿児島": "https://www3.jeed.go.jp/kagoshima/poly/zaishoku/2026/index3.html"
   },
   "notifications": [
+    {
+      "course_key": "ee1bb47ae1c0778e73de4c6fcdeaf8dcf794cba7b027dda930ab736a64a4ebe9",
+      "description": "検知：受付対象に変更 / 施設：ポリテクセンター群馬 / コース番号：MA231 / 日程：2027/1/28(木),29(金) / 状況：お問い合わせ下さい",
+      "facility": "ポリテクセンター群馬",
+      "guid": "596ef82bc19a49ccf8b0f16fc8502bf3a0f9f448bade663f144a08ccd0a3fb7c",
+      "pub_date": "2026-12-10T18:58:45.791246+09:00",
+      "title": "【ポリテクセンター群馬】設計者ＣＡＥを活用した機構解析＜SWMotion編＞",
+      "url": "https://www3.jeed.go.jp/gunma/poly/zaishoku/2026/MA231.html"
+    },
+    {
+      "course_key": "323c560e95db6751fab84cc7b888169ee87df5190d52884cc46cc615a383b730",
+      "description": "検知：受付対象に変更 / 施設：ポリテクセンター中部 / コース番号：M4022 / 日程：2月16日,17日,18日 / 状況：残りわずか",
+      "facility": "ポリテクセンター中部",
+      "guid": "f40940d4fd3c9143f8cdc118ea98902dd0139f26917a43a73c463ae945020b9f",
+      "pub_date": "2026-12-10T18:58:45.791246+09:00",
+      "title": "【ポリテクセンター中部】油圧システムの解析と効率的運用・保全技術",
+      "url": "https://www3.jeed.go.jp/aichi/poly/zaishoku/bango.html"
+    },
     {
       "course_key": "f57cfe9ea8661f82ffb05833a14a145a2598ac57fcc1a85d34c86f8469293559",
       "description": "検知：受付対象に変更 / 施設：ポリテクセンター中部 / コース番号：M1363 / 日程：12月22日,23日,24日 / 状況：残りわずか",
