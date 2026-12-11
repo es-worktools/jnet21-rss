@@ -1,3 +1,4 @@
+from hashlib import sha256
 from pathlib import Path
 import os
 import shutil
@@ -230,16 +231,38 @@ class PreservationTest(unittest.TestCase):
 
 
 def validate_live():
-    output = Path(os.environ["RUNNER_TEMP"]) / "joho-kochi-preview.xml"
+    directory = Path(os.environ["RUNNER_TEMP"])
+    output = directory / "joho-kochi-preview.xml"
     shutil.copyfile(ROOT / feed.OUTPUT_FILE, output)
     original = items(output)
+    assert len(original) == 44, "Expected the 44-item production baseline"
     response = requests.get(feed.SOURCE_URL, headers={"User-Agent": "Mozilla/5.0"}, timeout=60)
     response.raise_for_status()
+    snapshot = directory / "joho-kochi-home.html"
+    snapshot.write_bytes(response.content)
+    print(f"Homepage HTTP {response.status_code}, SHA256 {sha256(response.content).hexdigest()}")
+    links = {url: section for _, url, section in feed.parse_homepage(response.content).values()}
+    seminar_url = "https://joho-kochi.or.jp/seminar/prokyotenseminar.php"
+    required_links = {
+        "https://joho-kochi.or.jp/pdf/2026/assenirai.pdf": "Topics・お知らせ",
+        seminar_url: "セミナー",
+        "https://joho-kochi.or.jp/seminar/tonarinojoshisu202612.php": "セミナー",
+        "https://joho-kochi.or.jp/pdf/2026/1209_tokyo.pdf": "展示会・商談会",
+        "https://www.pref.kochi.lg.jp/projinzai": "補助金",
+        "https://joho-kochi.or.jp/center/kochi-fund-top.php": "補助金",
+    }
+    assert required_links.items() <= links.items(), "An expected homepage article is missing"
+    for url, section in links.items():
+        print(f"Parsed {section}: {url}")
     with patch.object(feed.requests, "get", return_value=response):
         feed.generate(output)
         result = items(output)
-        assert len(result) > len(original), "The source did not add any announcements"
-        assert any("となりの情シス交流会" in item.findtext("title", "") for item in result)
+        added = result[:-len(original)]
+        target = [item for item in added if item.findtext("link") == seminar_url]
+        assert len(target) == 1, "The previously missing seminar was not added exactly once"
+        assert target[0].findtext("description") == "セミナー／公式トップ掲載日 12/8"
+        assert "開催日：1/15" in target[0].findtext("title", "")
+        assert target[0].find("pubDate") is None
         assert [ET.tostring(item) for item in result[-len(original):]] == [
             ET.tostring(item) for item in original
         ], "Existing items changed"
@@ -249,7 +272,9 @@ def validate_live():
         feed.generate(output)
         assert output.read_bytes() == before
         assert output.stat().st_mtime_ns == before_mtime
-    print(f"Live preview verified: {len(original)} original items, {len(result) - len(original)} added")
+    print(f"Live preview verified: {len(original)} original items, {len(added)} added, "
+          f"{len(result)} unique GUIDs, identical output and mtime on replay")
+    print(f"Preview SHA256 {sha256(before).hexdigest()}")
 
 
 if __name__ == "__main__":
