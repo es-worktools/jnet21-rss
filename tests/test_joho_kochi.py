@@ -15,7 +15,8 @@ sys.path.insert(0, str(ROOT))
 import scrape_joho_kochi as feed
 
 
-def input_page(count=14, *, first_date="12/31", first_title="案内 0", first_url="/events/0"):
+def input_page(count=14, *, first_date="12/31", first_title="案内 0",
+               first_url="/events/0", split_section=None):
     panels = []
     for section_index, section in enumerate(feed.SECTIONS):
         rows = []
@@ -26,6 +27,8 @@ def input_page(count=14, *, first_date="12/31", first_title="案内 0", first_ur
             rows.append(
                 f'<li><span>New</span>{posted}-<a href="{url}">{title}</a></li>'
             )
+        if section == split_section:
+            rows.insert(1, "</ul><ul>")
         panels.append(
             f'<div class="panel"><div class="panel-heading">{section}</div>'
             f'<div class="panel-body"><ul>{"".join(rows)}</ul></div></div>'
@@ -50,13 +53,55 @@ class PreservationTest(unittest.TestCase):
         self.output = Path(directory.name) / feed.OUTPUT_FILE
         shutil.copyfile(ROOT / feed.OUTPUT_FILE, self.output)
 
+    def test_split_seminar_lists_match_single_list(self):
+        single = feed.parse_homepage(input_page().encode())
+        split = feed.parse_homepage(input_page(split_section="セミナー").encode())
+        self.assertEqual(list(split.items()), list(single.items()))
+        self.assertEqual(len(split), 14)
+
+    def test_split_seminar_lists_deduplicate_across_lists(self):
+        html = input_page(split_section="セミナー").replace(
+            '<a href="/events/5">案内 5</a>', '<a href="/events/1">案内 1</a>'
+        )
+        run_with_html(self.output, html)
+        result = items(self.output)
+        self.assertEqual(sum(item.findtext("link").endswith("/events/1") for item in result), 1)
+        before = self.output.read_bytes()
+        run_with_html(self.output, html)
+        self.assertEqual(self.output.read_bytes(), before)
+
+    def test_unknown_list_structures_preserve_rss(self):
+        split = input_page(split_section="セミナー")
+        before = self.output.read_bytes()
+        cases = (
+            ("別欄の二一覧", input_page(split_section="補助金"), "Unexpected list structure"),
+            ("三一覧", split.replace("</ul><ul>", "</ul><ul></ul><ul>"), "Unexpected list structure"),
+            ("別の本文", split.replace("</ul><ul>", '</ul></div><div class="panel-body"><ul>'),
+             "Unexpected list structure"),
+            ("未知の要素", split.replace("</ul><ul>", "</ul><div></div><ul>"),
+             "Unexpected list structure"),
+            ("空の一覧", split.replace('<li><span>New</span>1/1-<a href="/events/1">案内 1</a></li>'
+                                    '</ul><ul>', '</ul><ul>'), "Unexpected list structure"),
+            ("入れ子の一覧", split.replace('>案内 5</a>', '>案内 5</a><ul><li>nested</li></ul>'),
+             "Unexpected list structure"),
+            ("二つ目の一覧の不正行", split.replace('1/1-<a href="/events/5">', '日付不明<a href="/events/5">'),
+             "Invalid article row"),
+        )
+        for description, html, error in cases:
+            with self.subTest(description=description):
+                with self.assertRaisesRegex(ValueError, error):
+                    run_with_html(self.output, html)
+                self.assertEqual(self.output.read_bytes(), before)
+
     def test_preserves_history_deduplicates_and_is_idempotent(self):
         old_items = items(self.output)
         first_old = old_items[0]
-        same_url = first_old.findtext("link").replace(
-            "https://joho-kochi.or.jp", "http://www.joho-kochi.or.jp"
-        ) + "?utm_source=test"
-        html = input_page(first_url=same_url, first_title=first_old.findtext("title"))
+        old_url = first_old.findtext("link")
+        same_url = old_url.replace("https://joho-kochi.or.jp", "http://www.joho-kochi.or.jp")
+        same_url += ("&" if "?" in same_url else "?") + "utm_source=test"
+        month, day = feed.stored_identity(first_old)[2] or (12, 31)
+        html = input_page(first_date=f"{month}/{day}", first_url=same_url,
+                          first_title=first_old.findtext("title"))
         html = html.replace('<a href="/events/2">案内 2</a>', '<a href="/events/1">案内 1</a>', 1)
         run_with_html(self.output, html)
         result = items(self.output)

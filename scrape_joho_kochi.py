@@ -84,10 +84,24 @@ def parse_homepage(html):
         if section not in SECTIONS:
             continue
         lists = panel.select(":scope > .panel-body > ul")
-        if len(lists) != 1 or section in sections_seen:
+        split_seminars = section == "セミナー" and len(lists) == 2
+        if section in sections_seen or (len(lists) != 1 and not split_seminars):
             raise ValueError(f"Unexpected list structure: {section}")
+        if split_seminars:
+            bodies = panel.select(":scope > .panel-body")
+            if len(bodies) != 1 or bodies[0].find_all(recursive=False) != lists:
+                raise ValueError(f"Unexpected list structure: {section}")
         sections_seen.add(section)
-        for row in lists[0].find_all("li", recursive=False):
+        rows = []
+        for article_list in lists:
+            list_rows = article_list.find_all("li", recursive=False)
+            if split_seminars and (
+                not list_rows or article_list.find_all(recursive=False) != list_rows
+                or article_list.find(["ul", "ol"]) is not None
+            ):
+                raise ValueError(f"Unexpected list structure: {section}")
+            rows.extend(list_rows)
+        for row in rows:
             link = row.find("a", recursive=False)
             if link is None:
                 raise ValueError(f"Article link missing: {section}")
