@@ -12,7 +12,7 @@
 	<atom:link href="https://mirasapo-plus.go.jp/category/infomation/feed/" rel="self" type="application/rss+xml" />
 	<link>https://mirasapo-plus.go.jp</link>
 	<description>経済産業省 中小企業庁</description>
-	<lastBuildDate>Wed, 02 Dec 2026 07:48:56 +0000</lastBuildDate>
+	<lastBuildDate>Thu, 10 Dec 2026 04:55:39 +0000</lastBuildDate>
 	<language>ja</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,41 @@
 	1	</sy:updateFrequency>
 	<generator>https://wordpress.org/?v=7.1.5</generator>
 	<item>
+		<title>【メンテナンス告知】GビズIDのシステムメンテナンス</title>
+		<link>https://mirasapo-plus.go.jp/infomation/34454/</link>
+					<comments>https://mirasapo-plus.go.jp/infomation/34454/#respond</comments>
+		
+		<dc:creator><![CDATA[ミラサポplus運営事務局]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 04:00:05 +0000</pubDate>
+				<category><![CDATA[お知らせ]]></category>
+		<category><![CDATA[メンテナンス]]></category>
+		<guid isPermaLink="false">https://mirasapo-plus.go.jp/?p=34454</guid>
+
+					<description><![CDATA[平素よりミラサポplusをご利用いただき、ありがとうございます。 デジタル庁において、以下の日時にGビズIDのシステムメンテナンスが実施されます。 メンテナンス中は、ミラサポplus上でのGビズIDによるログイン、および [&#8230;]]]></description>
+										<content:encoded><![CDATA[<div class="u-mtb40">
+<p>平素よりミラサポplusをご利用いただき、ありがとうございます。</p>
+<p>デジタル庁において、以下の日時にGビズIDのシステムメンテナンスが実施されます。</p>
+<p>メンテナンス中は、ミラサポplus上でのGビズIDによるログイン、およびログインが必要な機能（マイページ等）を一切ご利用いただけません。</p>
+<p>この間にGビズIDのログイン画面等にアクセスした場合は、メンテナンス画面が表示されます。</p>
+<div class="u-mt20">
+<p>【メンテナンス期間】</p>
+<p>2026年12月17日（木）20時00分から2026年12月18日（金）1時00分頃まで</p>
+<p>※作業状況により、終了時刻が前後する場合があります。</p>
+</div>
+<div class="u-mt20">
+<p>詳細は、GビズIDのお知らせをご確認ください。</p>
+<p><a href="https://gbiz-id.go.jp/top/" target="_blank">https://gbiz-id.go.jp/top/</a></p>
+</div>
+<p class="u-mt20">ご不便をおかけいたしますが、ご理解のほどよろしくお願いいたします。</p>
+</div>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://mirasapo-plus.go.jp/infomation/34454/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>【広報便り】幕末の幕臣・小栗忠順に学ぶ、中小企業が「交渉で負けない」ための4つのヒント</title>
 		<link>https://mirasapo-plus.go.jp/infomation/34369/</link>
 		
@@ -1738,67 +1773,6 @@
 ]]></content:encoded>
 					
 					<wfw:commentRss>https://mirasapo-plus.go.jp/infomation/32495/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>【注意喚起】補助金・助成金の不審な案内ハガキや無料をうたう求人広告の勧誘にご注意ください</title>
-		<link>https://mirasapo-plus.go.jp/infomation/33511/</link>
-					<comments>https://mirasapo-plus.go.jp/infomation/33511/#respond</comments>
-		
-		<dc:creator><![CDATA[ミラサポplus運営事務局]]></dc:creator>
-		<pubDate>Mon, 10 Aug 2026 06:30:46 +0000</pubDate>
-				<category><![CDATA[お知らせ]]></category>
-		<category><![CDATA[その他情報]]></category>
-		<category><![CDATA[相談・情報提供]]></category>
-		<category><![CDATA[事業再生]]></category>
-		<category><![CDATA[事業承継]]></category>
-		<category><![CDATA[事業計画]]></category>
-		<category><![CDATA[事業計画・経営企画]]></category>
-		<category><![CDATA[取引・官公需]]></category>
-		<category><![CDATA[商業・地域・団体支援]]></category>
-		<category><![CDATA[廃業]]></category>
-		<category><![CDATA[海外展開]]></category>
-		<category><![CDATA[環境・省エネ]]></category>
-		<category><![CDATA[知的財産管理]]></category>
-		<category><![CDATA[研究開発]]></category>
-		<category><![CDATA[社会保障・福利厚生]]></category>
-		<category><![CDATA[設備投資]]></category>
-		<category><![CDATA[販路開拓]]></category>
-		<category><![CDATA[起業]]></category>
-		<category><![CDATA[雇用・人材]]></category>
-		<guid isPermaLink="false">https://mirasapo-plus.go.jp/?p=33511</guid>
-
-					<description><![CDATA[【注意喚起1】補助金・助成金の不審な案内ハガキなどに、ご注意ください 「中小企業庁の認可/認定を受けた会社」であると名乗る事業者もしくは「中小企業庁の職員」と名乗る人物から、「補助金・助成金がもらえる」とする連絡を受けた [&#8230;]]]></description>
-										<content:encoded><![CDATA[<div class="u-mtb40">
-<div class="u-mb40">
-<h2>【注意喚起1】補助金・助成金の不審な案内ハガキなどに、ご注意ください</h2>
-<p>「中小企業庁の認可/認定を受けた会社」であると名乗る事業者もしくは「中小企業庁の職員」と名乗る人物から、「補助金・助成金がもらえる」とする連絡を受けたという情報が複数寄せられています。</p>
-<p><strong class="u-font-color--darkred">中小企業庁が、補助金・助成金などの勧誘を、電話・メール・はがき・SNS等で行うことは一切ありません。</strong>また、事業者が「中小企業庁の認定」等を称していても、事実と異なるケースがあります。</p>
-<p><strong class="u-font-color--darkred">中小企業庁が銀行カードやキャッシュカード、マイナンバーカードをお預かりするようなこともありません。</strong></p>
-<p>補助金の正しい情報は本サイトまたは中小企業庁ウェブサイトで内容、相談先などをご確認ください。</p>
-<div class="u-mt20">
-      <img decoding="async" style="vertical-align: middle; padding-right: 5px;" src="/resource/image/common/icon_arrow_blue-large.png" alt="アロー"><a href="https://www.chusho.meti.go.jp/" target="_blank" class="c-link-blue c-link-arrow-blue" style="word-break: break-all; background: none; padding-left: 0; padding-right: 0;" rel="noopener noreferrer">中小企業庁ウェブサイト<img decoding="async" class="c-arrowlink__img c-arrowlink__img--logged" src="/resource/image/common/icon_transition.png" alt="外部リンクはこちら"></a>
-</div>
-</div>
-<div class="u-mb40">
-<h2>【注意喚起2】無料をうたう求人広告の勧誘にご注意ください</h2>
-<p>無料との説明を受け契約し、後から高額な請求書が届いたというケースも報告されています。</p>
-<p>契約条件（料金・掲載期間・解約方法等）を十分ご確認ください。</p>
-<div class="u-mt20">
-<div>
-      <img decoding="async" style="vertical-align: middle; padding-right: 5px;" src="/resource/image/common/icon_arrow_blue-large.png" alt="アロー"><a href="https://www.hellowork.mhlw.go.jp/news/invitation_caution.html" target="_blank" class="c-link-blue c-link-arrow-blue" style="word-break: break-all; background: none; padding-left: 0; padding-right: 0;" rel="noopener noreferrer">厚生労働省の注意喚起「求人広告掲載時のトラブルについて（無料掲載後の高額請求など）」<img decoding="async" class="c-arrowlink__img c-arrowlink__img--logged" src="/resource/image/common/icon_transition.png" alt="外部リンクはこちら"></a>
-</div>
-<div class="u-mt10">
-      <img decoding="async" style="vertical-align: middle; padding-right: 5px;" src="/resource/image/common/icon_arrow_blue-large.png" alt="アロー"><a href="https://www.chusho.meti.go.jp/soudan/soudan_14.html" target="_blank" class="c-link-blue c-link-arrow-blue" style="word-break: break-all; background: none; padding-left: 0; padding-right: 0;" rel="noopener noreferrer">事業者間の契約上の個別トラブルに関するご相談<img decoding="async" class="c-arrowlink__img c-arrowlink__img--logged" src="/resource/image/common/icon_transition.png" alt="外部リンクはこちら"></a>
-</div>
-</div>
-</div>
-</div>
-]]></content:encoded>
-					
-					<wfw:commentRss>https://mirasapo-plus.go.jp/infomation/33511/feed/</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
