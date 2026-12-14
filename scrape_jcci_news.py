@@ -79,6 +79,12 @@ for a in soup.find_all("a", href=True):
     if count >= 30:
         break
 
+if count == 0:
+    raise RuntimeError(
+        f"No JCCI news items extracted (HTTP {response.status_code}, "
+        f"{len(response.content)} response bytes)"
+    )
+
 ElementTree(rss).write(
     OUTPUT_FILE,
     encoding="utf-8",
