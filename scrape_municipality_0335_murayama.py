@@ -1,6 +1,6 @@
 import json, re, time
 from datetime import datetime, timedelta, timezone
-from email.utils import format_datetime
+from email.utils import format_datetime, parsedate_to_datetime
 from urllib.request import Request, urlopen
 from urllib.parse import urljoin, urlparse
 from xml.etree.ElementTree import Element, SubElement, ElementTree
@@ -58,6 +58,16 @@ def one(node, xpath):
     if len(found)!=1: raise RuntimeError("Official news structure changed")
     return found[0]
 
+def is_empty_news_list(tree):
+    sections = tree.xpath('//div[@id="main-nosub"]')
+    return len(sections) == 1 and bool(sections[0].xpath(
+        'self::div[count(*)=4 and not(text()[normalize-space(.)])]'
+        '[div[@class="guidance"]/a[@id="CONT"]]'
+        '[div[@class="h1bg"]/div/h1[normalize-space(.)="新着情報一覧"]]'
+        '[div[@class="guidance"]/img[@alt="本文ここまで"]]'
+        '/p[not(*) and normalize-space(.)="新着情報はありません。"]'
+    ))
+
 def parse_source(text,source_url,items):
     tree=html.fromstring(text.encode("utf-8"))
     if source_url==SOURCE_URL:
@@ -82,16 +92,62 @@ def parse_source(text,source_url,items):
         for title,url,date in dated: add(items,title,url,date,source_url)
     else:
         nodes=tree.xpath('//div[@id="main-nosub"]/ul[@class="info-list clearfix"]/li')
-        if not nodes: raise RuntimeError("Official dated news list not found")
+        if not nodes:
+            if source_url == SOURCES[1] and is_empty_news_list(tree):
+                return True
+            raise RuntimeError("Official dated news list not found")
         for node in nodes:
             a=one(node,'./span/a[@href]')
             date=official_date(one(node,'./span[@class="date"]').text_content())
             add(items,a.text_content(),a.get('href'),date,source_url)
+    return False
+
+def carry_forward_published_items(items):
+    previous = Path(OUTPUT_FILE)
+    if not previous.exists():
+        return items
+    root = ElementTree(file=previous).getroot()
+    if root.tag != "rss":
+        raise RuntimeError("Unexpected existing RSS root")
+    channels = root.findall("channel")
+    if len(channels) != 1:
+        raise RuntimeError("Expected exactly one existing RSS channel")
+    channel = channels[0]
+    if channel.findtext("title") != CHANNEL_TITLE or channel.findtext("link") != SOURCE_URL:
+        raise RuntimeError("Unexpected existing RSS channel title or link")
+    entries = channel.findall("item")
+    if not entries:
+        raise RuntimeError("Existing RSS channel has no items")
+
+    published = {}
+    for item in entries:
+        url = item.findtext("link")
+        title = item.findtext("title")
+        stamp = item.findtext("pubDate")
+        if not url or not normalize(title) or not stamp or item.findtext("guid") != url:
+            raise RuntimeError("Unexpected existing RSS item")
+        parsed_url = urlparse(url)
+        if not parsed_url.scheme or not parsed_url.netloc or any(char.isspace() for char in url):
+            raise RuntimeError("Invalid existing RSS item link")
+        try:
+            date = parsedate_to_datetime(stamp)
+        except ValueError as exc:
+            raise RuntimeError("Invalid existing RSS item pubDate") from exc
+        if date.tzinfo is None:
+            raise RuntimeError("Invalid existing RSS item pubDate")
+        add(published, title, url, date, SOURCE_URL)
+    published.update(items)
+    return published
 
 def main():
     items={}
-    for url in SOURCES: parse_source(fetch(url),url,items)
+    top_url, list_url = SOURCES
+    parse_source(fetch(top_url), top_url, items)
+    empty_list = parse_source(fetch(list_url), list_url, items)
     if not items: raise RuntimeError("No dated articles found; existing RSS preserved")
+    if empty_list:
+        # The top panel omits some articles that are still in the published feed.
+        items = carry_forward_published_items(items)
     rows=sorted(items.values(),key=lambda row:row[0],reverse=True)[:MAX_ITEMS]
     rss=Element("rss",version="2.0")
     channel=SubElement(rss,"channel")
