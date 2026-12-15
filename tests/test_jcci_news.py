@@ -6,7 +6,7 @@ from pathlib import Path
 import runpy
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 from xml.etree import ElementTree
 
 import requests
@@ -24,27 +24,44 @@ def article_link(number, date="2026年12月14日"):
     )
 
 
+def make_response(body, status=200, headers=None):
+    response = requests.Response()
+    response.url = SOURCE_URL
+    response.status_code = status
+    response._content = body
+    response.headers.update(headers or {})
+    return response
+
+
+def html_body(entries):
+    return f"<html><body><ul>{entries}</ul></body></html>".encode()
+
+
 class JcciNewsTest(unittest.TestCase):
     def setUp(self):
         self.directory = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.output = self.directory / "jcci-news.xml"
 
-    def generate(self, entries, status=200):
-        response = requests.Response()
-        response.url = SOURCE_URL
-        response.status_code = status
-        response._content = f"<html><body><ul>{entries}</ul></body></html>".encode()
+    def generate_responses(self, *responses):
         request_args = {"headers": {"User-Agent": "Mozilla/5.0"}, "timeout": 60}
+        urls = [SOURCE_URL, SOURCE_URL + "?page=1&_=123456"]
 
         with (
             contextlib.chdir(self.directory),
             contextlib.redirect_stdout(io.StringIO()),
-            patch("requests.get", return_value=response) as get,
+            patch("requests.get", side_effect=responses) as get,
+            patch("time.time_ns", return_value=123456),
         ):
             try:
                 runpy.run_path(str(SCRIPT), run_name="__main__")
             finally:
-                get.assert_called_once_with(SOURCE_URL, **request_args)
+                self.assertEqual(
+                    get.call_args_list,
+                    [call(url, **request_args) for url in urls[: len(responses)]],
+                )
+
+    def generate(self, entries, status=200):
+        self.generate_responses(make_response(html_body(entries), status=status))
 
     def items(self):
         return ElementTree.parse(self.output).findall("./channel/item")
@@ -131,6 +148,97 @@ class JcciNewsTest(unittest.TestCase):
             [item.findtext("link") for item in self.items()],
             [f"{SOURCE_URL}article-{number}.html" for number in range(30)],
         )
+
+
+    def test_invalid_utf8_after_valid_items_retries_first_page(self):
+        self.seed_twenty_items()
+        partial = make_response(html_body(article_link(99)) + b"\xe9")
+        complete = make_response(html_body("".join(article_link(n) for n in range(1, 21))))
+
+        self.generate_responses(partial, complete)
+        first = self.output.read_bytes()
+        self.generate_responses(partial, complete)
+
+        self.assertEqual(len(self.items()), 20)
+        self.assertEqual(self.items()[0].findtext("guid"), SOURCE_URL + "article-1.html")
+        self.assertEqual(self.output.read_bytes(), first)
+
+    def test_utf8_partial_with_matching_length_preserves_existing_bytes(self):
+        before = self.seed_twenty_items()
+        # One complete article and an ASCII cut through an open tag.
+        body = html_body(article_link(99)).split(b"</ul>", 1)[0] + b'<li class="'
+        partial = make_response(body, headers={"Content-Length": str(len(body))})
+
+        with self.assertRaisesRegex(RuntimeError, "missing its closing tags"):
+            self.generate_responses(partial, partial)
+
+        self.assertEqual(self.output.read_bytes(), before)
+
+    def test_content_length_mismatch_rejects_parseable_html(self):
+        before = self.seed_twenty_items()
+        body = html_body("".join(article_link(n) for n in range(20)))
+        partial = make_response(body, headers={"Content-Length": str(len(body) + 100)})
+
+        with self.assertRaisesRegex(RuntimeError, "Content-Length mismatch"):
+            self.generate_responses(partial, partial)
+
+        self.assertEqual(self.output.read_bytes(), before)
+
+    def test_compressed_content_length_is_not_compared_with_decoded_size(self):
+        body = html_body(article_link(1))
+        response = make_response(body, headers={
+            "Content-Encoding": "gzip",
+            "Content-Length": "100",
+        })
+        self.generate_responses(response)
+        self.assertEqual(len(self.items()), 1)
+
+    def test_http_partial_content_preserves_existing_bytes(self):
+        before = self.seed_twenty_items()
+        body = html_body("".join(article_link(n) for n in range(20)))
+        partial = make_response(body, status=206, headers={"Content-Range": "bytes 0-999/2000"})
+
+        with self.assertRaisesRegex(RuntimeError, "Expected a complete JCCI response"):
+            self.generate_responses(partial, partial)
+
+        self.assertEqual(self.output.read_bytes(), before)
+
+    def test_transport_truncation_retries_only_once(self):
+        before = self.seed_twenty_items()
+        error = requests.exceptions.ChunkedEncodingError("premature end of body")
+
+        with self.assertRaises(requests.exceptions.ChunkedEncodingError):
+            self.generate_responses(error, error)
+
+        self.assertEqual(self.output.read_bytes(), before)
+
+    def test_well_formed_large_drop_preserves_existing_bytes(self):
+        before = self.seed_twenty_items()
+
+        for count in (1, 9, 10):
+            with self.subTest(count=count):
+                with self.assertRaisesRegex(RuntimeError, f"dropped from 20 to {count}"):
+                    self.generate("".join(article_link(n) for n in range(count)))
+                self.assertEqual(self.output.read_bytes(), before)
+
+    def test_well_formed_small_drop_with_new_guids_can_update(self):
+        self.seed_twenty_items()
+
+        self.generate("".join(article_link(n) for n in range(30, 49)))
+        first = self.output.read_bytes()
+        self.generate("".join(article_link(n) for n in range(30, 49)))
+
+        self.assertEqual(len(self.items()), 19)
+        self.assertEqual(self.items()[0].findtext("guid"), SOURCE_URL + "article-30.html")
+        self.assertEqual(self.output.read_bytes(), first)
+
+    def test_failed_recovery_does_not_create_an_output_file(self):
+        partial = make_response(b"<html><body>" + article_link(99).encode())
+
+        with self.assertRaisesRegex(RuntimeError, "missing its closing tags"):
+            self.generate_responses(partial, partial)
+
+        self.assertFalse(self.output.exists())
 
 
 if __name__ == "__main__":
