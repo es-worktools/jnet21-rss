@@ -10,6 +10,7 @@ from xml.etree.ElementTree import Element, SubElement, ElementTree
 from lxml import html
 
 SOURCE_URL = 'https://www.iejima.org/'
+COUNCIL_NETLOC = 'iegikai.iejima.org'
 OUTPUT_FILE = 'municipality-1894-ie.xml'
 CHANNEL_TITLE = '1894_【GH】沖縄県伊江村 新着情報'
 JST = timezone(timedelta(hours=9))
@@ -42,8 +43,13 @@ def parse(raw):
         title = re.sub(r"\s+", " ", anchors[0].text_content()).strip()
         url = urljoin(SOURCE_URL, anchors[0].get("href"))
         published = datetime.strptime(dates[0].strip(), "%Y年%m月%d日").replace(tzinfo=JST)
-        if not title or urlparse(url).netloc != urlparse(SOURCE_URL).netloc or urlparse(url).scheme not in ("https", "http"):
-            raise RuntimeError("Invalid official article")
+        parsed = urlparse(url)
+        allowed_url = (
+            (parsed.netloc == urlparse(SOURCE_URL).netloc and parsed.scheme in ("https", "http"))
+            or (parsed.netloc == COUNCIL_NETLOC and parsed.scheme == "https")
+        )
+        if not title or not allowed_url:
+            raise RuntimeError(f"Invalid official article: title={title!r}, url={url!r}")
         if url not in records or published > records[url][0]:
             records[url] = (published, title, url)
     if not records:
