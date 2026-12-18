@@ -3,7 +3,8 @@ import hashlib
 import requests
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin
-from xml.etree.ElementTree import Element, SubElement, ElementTree
+from xml.etree.ElementTree import Element, SubElement
+from ogb_rss_guard import validate_response, write_guarded_rss
 
 SOURCE_URL = "https://www.ogb.go.jp/keisan"
 BASE_URL = "https://www.ogb.go.jp/"
@@ -56,6 +57,7 @@ response = requests.get(
     timeout=60,
 )
 response.raise_for_status()
+validate_response(response, SOURCE_URL)
 
 response.encoding = response.apparent_encoding
 soup = BeautifulSoup(response.text, "html.parser")
@@ -139,11 +141,7 @@ for title, url in items[:30]:
         f"urn:ogb-subsidy:{unique_id}"
     )
 
-ElementTree(rss).write(
-    OUTPUT_FILE,
-    encoding="utf-8",
-    xml_declaration=True,
-)
+write_guarded_rss(rss, OUTPUT_FILE)
 
 print(
     OUTPUT_FILE,
