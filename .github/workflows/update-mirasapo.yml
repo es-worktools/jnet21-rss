@@ -5,11 +5,16 @@ on:
   schedule:
     - cron: "7 0,12 * * *"
 
+concurrency:
+  group: mirasapo-rss-update
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
 jobs:
   update:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
@@ -18,11 +23,7 @@ jobs:
 
       - name: Download RSS
         run: |
-          curl -L \
-            --fail \
-            --show-error \
-            -o mirasapo.xml \
-            "https://mirasapo-plus.go.jp/category/infomation/feed/"
+          python3 update_mirasapo_rss.py
 
       - name: Commit updated RSS
         run: |
