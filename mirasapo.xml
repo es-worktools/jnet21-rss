@@ -12,7 +12,7 @@
 	<atom:link href="https://mirasapo-plus.go.jp/category/infomation/feed/" rel="self" type="application/rss+xml" />
 	<link>https://mirasapo-plus.go.jp</link>
 	<description>経済産業省 中小企業庁</description>
-	<lastBuildDate>Wed, 16 Dec 2026 05:19:21 +0000</lastBuildDate>
+	<lastBuildDate>Fri, 18 Dec 2026 09:03:04 +0000</lastBuildDate>
 	<language>ja</language>
 	<sy:updatePeriod>
 	hourly	</sy:updatePeriod>
@@ -20,6 +20,47 @@
 	1	</sy:updateFrequency>
 	<generator>https://wordpress.org/?v=7.1.5</generator>
 	<item>
+		<title>【メンテナンス告知】ミラサポPlusシステムメンテナンス完了のお知らせ</title>
+		<link>https://mirasapo-plus.go.jp/infomation/34496/</link>
+					<comments>https://mirasapo-plus.go.jp/infomation/34496/#respond</comments>
+		
+		<dc:creator><![CDATA[ミラサポplus運営事務局]]></dc:creator>
+		<pubDate>Fri, 18 Dec 2026 09:15:27 +0000</pubDate>
+				<category><![CDATA[お知らせ]]></category>
+		<category><![CDATA[メンテナンス]]></category>
+		<category><![CDATA[事業再生]]></category>
+		<category><![CDATA[事業承継]]></category>
+		<category><![CDATA[事業計画]]></category>
+		<category><![CDATA[事業計画・経営企画]]></category>
+		<category><![CDATA[取引・官公需]]></category>
+		<category><![CDATA[商業・地域・団体支援]]></category>
+		<category><![CDATA[廃業]]></category>
+		<category><![CDATA[海外展開]]></category>
+		<category><![CDATA[環境・省エネ]]></category>
+		<category><![CDATA[知的財産管理]]></category>
+		<category><![CDATA[研究開発]]></category>
+		<category><![CDATA[社会保障・福利厚生]]></category>
+		<category><![CDATA[設備投資]]></category>
+		<category><![CDATA[販路開拓]]></category>
+		<category><![CDATA[起業]]></category>
+		<category><![CDATA[雇用・人材]]></category>
+		<guid isPermaLink="false">https://mirasapo-plus.go.jp/?p=34496</guid>
+
+					<description><![CDATA[平素よりミラサポplusをご利用いただき、ありがとうございます。 実施しておりましたシステムメンテナンスが完了し、現在は通常通りご利用いただけます。 メンテナンスに際し、ご協力いただき誠にありがとうございました。 今後と [&#8230;]]]></description>
+										<content:encoded><![CDATA[<div class="u-mtb40">
+<p>平素よりミラサポplusをご利用いただき、ありがとうございます。</p>
+<p>実施しておりましたシステムメンテナンスが完了し、現在は通常通りご利用いただけます。</p>
+<p>メンテナンスに際し、ご協力いただき誠にありがとうございました。</p>
+<p class="u-mt20">今後とも変わらぬご愛顧を賜りますよう、お願い申し上げます。</p>
+</div>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://mirasapo-plus.go.jp/infomation/34496/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
 		<title>補助金・支援制度を紹介する業種別のチラシを公開しました</title>
 		<link>https://mirasapo-plus.go.jp/infomation/34481/</link>
 					<comments>https://mirasapo-plus.go.jp/infomation/34481/#respond</comments>
@@ -61,41 +102,6 @@
 ]]></content:encoded>
 					
 					<wfw:commentRss>https://mirasapo-plus.go.jp/infomation/34481/feed/</wfw:commentRss>
-			<slash:comments>0</slash:comments>
-		
-		
-			</item>
-		<item>
-		<title>【メンテナンス告知】GビズIDのシステムメンテナンス</title>
-		<link>https://mirasapo-plus.go.jp/infomation/34454/</link>
-					<comments>https://mirasapo-plus.go.jp/infomation/34454/#respond</comments>
-		
-		<dc:creator><![CDATA[ミラサポplus運営事務局]]></dc:creator>
-		<pubDate>Thu, 10 Dec 2026 04:00:05 +0000</pubDate>
-				<category><![CDATA[お知らせ]]></category>
-		<category><![CDATA[メンテナンス]]></category>
-		<guid isPermaLink="false">https://mirasapo-plus.go.jp/?p=34454</guid>
-
-					<description><![CDATA[平素よりミラサポplusをご利用いただき、ありがとうございます。 デジタル庁において、以下の日時にGビズIDのシステムメンテナンスが実施されます。 メンテナンス中は、ミラサポplus上でのGビズIDによるログイン、および [&#8230;]]]></description>
-										<content:encoded><![CDATA[<div class="u-mtb40">
-<p>平素よりミラサポplusをご利用いただき、ありがとうございます。</p>
-<p>デジタル庁において、以下の日時にGビズIDのシステムメンテナンスが実施されます。</p>
-<p>メンテナンス中は、ミラサポplus上でのGビズIDによるログイン、およびログインが必要な機能（マイページ等）を一切ご利用いただけません。</p>
-<p>この間にGビズIDのログイン画面等にアクセスした場合は、メンテナンス画面が表示されます。</p>
-<div class="u-mt20">
-<p>【メンテナンス期間】</p>
-<p>2026年12月17日（木）20時00分から2026年12月18日（金）1時00分頃まで</p>
-<p>※作業状況により、終了時刻が前後する場合があります。</p>
-</div>
-<div class="u-mt20">
-<p>詳細は、GビズIDのお知らせをご確認ください。</p>
-<p><a href="https://gbiz-id.go.jp/top/" target="_blank">https://gbiz-id.go.jp/top/</a></p>
-</div>
-<p class="u-mt20">ご不便をおかけいたしますが、ご理解のほどよろしくお願いいたします。</p>
-</div>
-]]></content:encoded>
-					
-					<wfw:commentRss>https://mirasapo-plus.go.jp/infomation/34454/feed/</wfw:commentRss>
 			<slash:comments>0</slash:comments>
 		
 		
