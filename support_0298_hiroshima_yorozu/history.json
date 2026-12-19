@@ -2,6 +2,16 @@
   "version": 1,
   "items": [
     {
+      "guid": "urn:hiroshima-yorozu:wp:998",
+      "title": "年末年始休業日のお知らせ",
+      "url": "https://www.yorozu-hiroshima.go.jp/news/2026-new-years-holiday/",
+      "published": "2026-12-18T10:48:06+09:00",
+      "categories": [
+        "お知らせ"
+      ],
+      "visible": true
+    },
+    {
       "guid": "urn:hiroshima-yorozu:wp:996",
       "title": "1/27（水）15：00～仕事に生かす一眼レフカメラ講座（初級編）",
       "url": "https://www.yorozu-hiroshima.go.jp/onestop/seminar/20270127-akizaki/",
