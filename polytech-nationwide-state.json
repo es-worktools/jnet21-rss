@@ -29096,7 +29096,7 @@
     },
     "6f5ab552ea0b56fbf5b7919867025a3e6d56d9dfa32efbf1305460d008ba4d44": {
       "code": "7H205",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター大分",
       "key": "6f5ab552ea0b56fbf5b7919867025a3e6d56d9dfa32efbf1305460d008ba4d44",
       "list_url": "https://www3.jeed.go.jp/oita/poly/zaishoku/2026/index3.html",
