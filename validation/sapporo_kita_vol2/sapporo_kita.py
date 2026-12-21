@@ -96,14 +96,21 @@ def guard(current,previous):
         old=set(previous.get(key,[])); new=set(rows)
         if old and (len(new)*2<len(old) or (key=='long' and len(old&new)*2<len(old))):
             raise ValueError('abrupt decline/turnover: '+key)
-def validate_state(s):
+def validate_state(s, now=None):
     if s.get('old_sha256')!=OLD_BASELINE_SHA or s.get('feed')!=FEED or s.get('version')!=1 or type(s.get('events'))!=list or type(s.get('latest'))!=dict or type(s.get('lists'))!=dict:
         raise ValueError('invalid state schema')
-    ids=set()
+    ids=set(); by_url={}; order=[]
     for e in s['events']:
         u=url(e['url']);date.fromisoformat(e['day']); detected=datetime.fromisoformat(e['detected'])
         if not re.fullmatch('[0-9a-f]{64}',e['hash']) or detected.utcoffset() is None or e['guid']!=event_id(u,e['day'],e['hash']) or e['guid'] in ids or not e['title']: raise ValueError('invalid event')
+        if detected.astimezone(TZ).date()<date.fromisoformat(e['day']):
+            raise ValueError('event detected before official date')
+        if now is not None and (detected>now or date.fromisoformat(e['day'])>now.date()):
+            raise ValueError('future prior event')
         ids.add(e['guid'])
+        by_url.setdefault(u,[]).append(e)
+        order.append((detected,e['day'],e['guid']))
+    if order!=sorted(order,reverse=True): raise ValueError('event ordering')
     if set(s['lists'])!=set(SOURCES): raise ValueError('invalid source state')
     for k,vs in s['lists'].items():
         if not isinstance(vs,list) or len(vs)!=len(set(vs)) or not SOURCES[k].minimum<=len(vs)<=SOURCES[k].maximum: raise ValueError('invalid list state')
@@ -111,13 +118,18 @@ def validate_state(s):
     for u,e in s['latest'].items():
         url(u);date.fromisoformat(e['day'])
         if not isinstance(e['hash'],str) or not re.fullmatch('[0-9a-f]{64}',e['hash']): raise ValueError('invalid latest hash')
+    if set(s['latest'])!=set(by_url): raise ValueError('latest/event URL mismatch')
+    for u,e in s['latest'].items():
+        history=by_url[u]
+        if e['day']!=max(x['day'] for x in history) or event_id(u,e['day'],e['hash']) not in ids:
+            raise ValueError('latest/event fingerprint or date mismatch')
     if len(s['events'])>LEDGER_MAX or len(s['latest'])>LEDGER_MAX: raise ValueError('ledger cap')
     return s
 
 def generate(fetch, now, previous=None, aliases=None):
     # aliases are reviewed old->current mapping, never inferred from title alone.
     now=now.astimezone(TZ); today=now.date()
-    if previous is not None: validate_state(previous)
+    if previous is not None: validate_state(previous,now)
     lists={k:list_rows(fetch(BASE+s.path),s) for k,s in SOURCES.items()}
     guard(lists,previous['lists'] if previous else {})
     articles={}; mismatch=[]; sources={}
@@ -160,9 +172,9 @@ def generate(fetch, now, previous=None, aliases=None):
             events.append(e);ids.add(g);added.append(g)
         latest[u]={'day':a['day'],'hash':a['hash']}
     if len(events)>LEDGER_MAX or len(latest)>LEDGER_MAX: raise ValueError('ledger limit; review needed')
-    events.sort(key=lambda e:(e['detected'],e['day'],e['guid']),reverse=True)
+    events.sort(key=lambda e:(datetime.fromisoformat(e['detected']),e['day'],e['guid']),reverse=True)
     state=dict(feed=FEED,version=1,old_sha256=hashlib.sha256(old_body).hexdigest(),events=events,latest=latest,lists={k:list(v) for k,v in lists.items()})
-    validate_state(state)
+    validate_state(state,now)
     if not events: raise ValueError('empty candidate feed; preserve previous')
     rss=render(state)
     audit=dict(counts={k:len(v) for k,v in lists.items()},short_only={k:sorted(set(v)-set(lists['long'])) for k,v in lists.items() if k!='long'},articles=articles,excluded=excluded,added=added,feed_count=min(len(events),MAX_EVENTS),old_count=len(old),known_aliases=old_by_current)
@@ -233,6 +245,12 @@ def main():
     a=p.parse_args()
     now=datetime.fromisoformat(a.now) if a.now else datetime.now(TZ)
     if now.utcoffset() is None: raise ValueError('timezone required')
+    prior=json.loads(a.previous.read_text()) if a.previous else None
+    if bool(a.previous)!=bool(a.previous_rss): raise ValueError('state/RSS pair required')
+    if a.previous_rss:
+        validate_state(prior,now.astimezone(TZ))
+        if render(prior)!=a.previous_rss.read_bytes(): raise ValueError('prior RSS/state mismatch')
+    if a.out.exists(): raise ValueError('output must be a new directory')
     if a.snapshot:
         if not a.now: raise ValueError('snapshot acquisition timestamp required')
         files=json.loads(a.snapshot.read_text())
@@ -240,9 +258,6 @@ def main():
     else:
         if a.now: raise ValueError('cannot override live acquisition date')
         fetch=Live()
-    prior=json.loads(a.previous.read_text()) if a.previous else None
-    if bool(a.previous)!=bool(a.previous_rss): raise ValueError('state/RSS pair required')
-    if a.previous_rss and render(prior)!=a.previous_rss.read_bytes(): raise ValueError('prior RSS/state mismatch')
     s,r,audit=generate(fetch,now,prior,json.loads(a.aliases.read_text()) if a.aliases else None)
     write_new(a.out,s,r,audit)
     print(json.dumps({k:v for k,v in audit.items() if k not in ('articles','excluded','added')},ensure_ascii=False))
