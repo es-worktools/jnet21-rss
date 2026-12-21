@@ -1,0 +1,99 @@
+name: Validate Sapporo Kita vol4 isolated
+on:
+  push:
+    branches:
+      - validation/sapporo-kita-vol2-20261221
+    paths:
+      - .github/workflows/validate-sapporo-kita-vol4.yml
+permissions:
+  contents: read
+jobs:
+  isolated:
+    if: github.ref == 'refs/heads/validation/sapporo-kita-vol2-20261221' && github.event_name == 'push' && github.event.before == 'd56ed8a10f32be593a55bcfa17386d7dd14edcde' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      TZ: Asia/Tokyo
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: d56ed8a10f32be593a55bcfa17386d7dd14edcde
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Install and record dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/kita-evidence"
+          python -m pip install --no-cache-dir lxml
+          { git rev-parse HEAD; python --version; python -m pip show lxml; curl --version; } | tee "$RUNNER_TEMP/kita-evidence/environment.txt"
+      - name: Regression 34 and one live generation
+        working-directory: validation/sapporo_kita_vol2
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/kita-evidence"
+          sha256sum seed-candidate.xml seed-state.json | tee "$E/seed-before.sha256"
+          python -m unittest -v 2>&1 | tee "$E/regression.log"
+          grep -q 'Ran 34 tests' "$E/regression.log"
+          python - <<'PY' 2>&1 | tee "$E/live.log"
+          import os, sys, time, json, subprocess, pathlib
+          import sapporo_kita as k
+          e=pathlib.Path(os.environ['RUNNER_TEMP'])/'kita-evidence'
+          original=subprocess.run
+          def observed(args,*a,**kw):
+              if args[0]!='curl': return original(args,*a,**kw)
+              start=time.monotonic()
+              r=original(args,*a,**kw)
+              record=dict(url=args[-1],returncode=r.returncode,response=r.stdout.strip(),elapsed_seconds=round(time.monotonic()-start,3))
+              with (e/'http-attempts.jsonl').open('a') as f: f.write(json.dumps(record)+'\n')
+              print('HTTP',json.dumps(record),flush=True)
+              return r
+          k.subprocess.run=observed
+          sys.argv=['sapporo_kita.py','--aliases','aliases.json','--previous','seed-state.json','--previous-rss','seed-candidate.xml','--out',str(e/'generated')]
+          start=time.monotonic()
+          try: k.main()
+          finally: print('LIVE_SECONDS',round(time.monotonic()-start,3),flush=True)
+          PY
+          python - <<'PY' 2>&1 | tee "$E/verification.log"
+          import os, json, hashlib, pathlib
+          from xml.etree import ElementTree as ET
+          import sapporo_kita as k
+          e=pathlib.Path(os.environ['RUNNER_TEMP'])/'kita-evidence'
+          d=e/'generated'
+          prior=json.loads(pathlib.Path('seed-state.json').read_text())
+          state=json.loads((d/'state.json').read_text())
+          audit=json.loads((d/'audit.json').read_text())
+          rss=(d/'kita-candidate.xml').read_bytes()
+          k.validate_state(state)
+          assert k.render(state)==rss
+          old={x['guid']:x for x in prior['events']}
+          new={x['guid']:x for x in state['events']}
+          assert len(new)==len(state['events'])
+          assert all(new[g]==x for g,x in old.items())
+          added=set(new)-set(old)
+          assert added==set(audit['added'])
+          items=ET.fromstring(rss).findall('./channel/item')
+          assert len(items)==audit['feed_count']==min(len(new),k.MAX_EVENTS)
+          assert [i.findtext('guid') for i in items]==[x['guid'] for x in state['events'][:k.MAX_EVENTS]]
+          assert all(i.find('guid').get('isPermaLink')=='false' for i in items)
+          assert all(new[g]['url'] in audit['articles'] for g in added)
+          assert all(new[g]['day']==audit['articles'][new[g]['url']]['day'] and new[g]['hash']==audit['articles'][new[g]['url']]['hash'] for g in added)
+          diff=dict(old=len(old),new=len(new),added=[dict(new[g],classification='updated' if new[g]['url'] in prior['latest'] else 'new') for g in sorted(added)],counts=audit['counts'],detail_count=len(audit['articles']),old_rdf_count=audit['old_count'],rss_count=len(items),rss_equal=rss==pathlib.Path('seed-candidate.xml').read_bytes(),state_equal=(d/'state.json').read_bytes()==pathlib.Path('seed-state.json').read_bytes())
+          (e/'diff.json').write_text(json.dumps(diff,ensure_ascii=False,indent=2))
+          print(json.dumps(diff,ensure_ascii=False,indent=2))
+          print('RSS_STATE_GUID_ACCEPTANCE=PASS')
+          PY
+          sha256sum -c "$E/seed-before.sha256"
+          git diff --exit-code
+          test -z "$(git status --porcelain)"
+          (cd "$E"; find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - name: Preserve evidence temporarily
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: sapporo-kita-vol4-evidence
+          path: ${{ runner.temp }}/kita-evidence
+          retention-days: 3
+          if-no-files-found: warn
