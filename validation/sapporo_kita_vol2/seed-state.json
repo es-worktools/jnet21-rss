@@ -1,0 +1,287 @@
+{
+  "feed": "0003",
+  "version": 1,
+  "old_sha256": "93f2005ccd932f4305869c1b1ee894e61fcbcebcd400ee4af6b02589a438cfff",
+  "events": [
+    {
+      "url": "https://www.city.sapporo.jp/kita/s187/242966.html",
+      "title": "12月のすこやか倶楽部「ご近所薬局のお役立ち講座」を開催しました",
+      "day": "2026-12-21",
+      "hash": "431251b038b00d2d3b792ef1dfe626658e6c9586b448a62cbf3ccd015fa2289f",
+      "guid": "urn:jnet21:municipality:0003:5806ee208ca3f65ec4f139b73e60c6de95f9b0b0da721f4da7160e901f9aec3e",
+      "detected": "2026-12-21T19:24:38+09:00"
+    },
+    {
+      "url": "https://www.city.sapporo.jp/kita/s183/242271.html",
+      "title": "令和9年2月25日北区市民健康教育講座を開催します",
+      "day": "2026-12-21",
+      "hash": "32a556b073f694d66a8c0b15660bd009b3b003ff78d914e7703511a1c2c44832",
+      "guid": "urn:jnet21:municipality:0003:30e59247084469b976e055a35a9ebe3b1acc52ca4f8698ddc7bcb90da6ae26b4",
+      "detected": "2026-12-21T19:24:38+09:00"
+    },
+    {
+      "url": "https://www.city.sapporo.jp/kita/s178/242706.html",
+      "title": "北区明るい選挙啓発ポスター巡回展示について",
+      "day": "2026-12-21",
+      "hash": "09f66419fe32ecc45f0733755b5ae03ccad9c4e5592490b75cf5c5fbea0f6582",
+      "guid": "urn:jnet21:municipality:0003:0393a881fba533b073f87d663490b9779db9b87f5797733d520b49b5fda3628f",
+      "detected": "2026-12-21T19:24:38+09:00"
+    },
+    {
+      "url": "https://www.city.sapporo.jp/kita/s179/241907.html",
+      "title": "「第4回北区雪合戦大会」参加チーム募集！",
+      "day": "2026-12-17",
+      "hash": "810b34dc3ec0f38eaa534fd25217252b207bd698e7ef4c3e8c954eca0331d2c6",
+      "guid": "urn:jnet21:municipality:0003:e6551954467745a7dd3ac5addddf421c1908a01384fbc0c41202a892deb221e5",
+      "detected": "2026-12-21T19:24:38+09:00"
+    },
+    {
+      "url": "https://www.city.sapporo.jp/kita/s185/186631.html",
+      "title": "国民健康保険料の夜間納付相談のお知らせ",
+      "day": "2026-12-15",
+      "hash": "0c8edaf70ef4462d1738b11f216c0e248264e3c7b90957ed2c14538221396733",
+      "guid": "urn:jnet21:municipality:0003:99fa253ffb82bebfbd8547aa32509bd14d3a8fd3c35521ad679f27dfe43c6393",
+      "detected": "2026-12-21T19:24:38+09:00"
+    },
+    {
+      "url": "https://www.city.sapporo.jp/kita/s187/242230.html",
+      "title": "ひとり暮らし高齢者世帯に配食サービスを行いました（鉄西地区）",
+      "day": "2026-12-11",
+      "hash": "a44244346d9f6849239a182d39899efa81a7cffaf9a499b8d75b30fe06fa9f10",
+      "guid": "urn:jnet21:municipality:0003:5e5aa91e368cc3c0937253eb8d9936899aec7fb4bf7a0bb929aa52440a27baad",
+      "detected": "2026-12-21T19:24:38+09:00"
+    },
+    {
+      "url": "https://www.city.sapporo.jp/kita/s183/242108.html",
+      "title": "会計年度任用職員（保育士・幼稚園教諭）を募集します",
+      "day": "2026-12-10",
+      "hash": "a56feb026bc972a8ea7b2a06a9caea699c25d07a70bdb0de250089cc11eb3a9c",
+      "guid": "urn:jnet21:municipality:0003:c00abe05e2f76c3fe8194aa0efe25f1fca78b8458c7ef18e07f772a7aa524074",
+      "detected": "2026-12-21T19:24:38+09:00"
+    },
+    {
+      "url": "https://www.city.sapporo.jp/kita/s187/242177.html",
+      "title": "11月のすこやか倶楽部は創作活動「クリスマスガーランド」を開催しました",
+      "day": "2026-12-09",
+      "hash": "f2e4e01050294a2c83c7b6cc01ca9773cb575c381cf0873b525d2bead7df29f4",
+      "guid": "urn:jnet21:municipality:0003:6e797804eb1d756007401ba0d7061c25b480079f91a2c04bfe873d3a60728a24",
+      "detected": "2026-12-21T19:24:38+09:00"
+    },
+    {
+      "url": "https://www.city.sapporo.jp/kita/s187/242173.html",
+      "title": "鉄西地区「冬の交通安全運動街頭啓発」が行われました",
+      "day": "2026-12-09",
+      "hash": "d0298ea54028bbb91f6b926c449ca689b363b3a04414a65613c1f0a7333799e7",
+      "guid": "urn:jnet21:municipality:0003:68170839a68df26e5648300c76c06af59c957b391d62c67e469e838868489e1e",
+      "detected": "2026-12-21T19:24:38+09:00"
+    },
+    {
+      "url": "https://www.city.sapporo.jp/kita/s178/news/sonota/242227.html",
+      "title": "（2026年12月7日：その他）北区障がい児童文化作品展が開催されました！",
+      "day": "2026-12-07",
+      "hash": "faee71094e26710b4f5128aedced57c3300313c5a681879118c2b31eacc60539",
+      "guid": "urn:jnet21:municipality:0003:817783afbcea18114d3278d9132fb009f5a71bfcb89dafd60fda893283bf643b",
+      "detected": "2026-12-21T19:24:38+09:00"
+    },
+    {
+      "url": "https://www.city.sapporo.jp/kita/s187/242154.html",
+      "title": "鉄西地区コミュニティネットワーク会議が開催されました",
+      "day": "2026-12-07",
+      "hash": "a40e0a505024af393dedc8265baabe688593ed7d97e081dd54810a4642e907b9",
+      "guid": "urn:jnet21:municipality:0003:7d53ec9ebe07e83ca685c7afd751e728ae084a748cf330b19c30dc49bfd549ef",
+      "detected": "2026-12-21T19:24:38+09:00"
+    },
+    {
+      "url": "https://www.city.sapporo.jp/kita/s178/news/shinkawa/241929.html",
+      "title": "（2026年12月4日：新川地区）HTB北海道テレビ「錦鯉が行く！のりのり散歩」の収録が行われました！",
+      "day": "2026-12-04",
+      "hash": "2fa778163735208852363b88579b891f367a7c19bcac971c3a4634cfb8a3a3d2",
+      "guid": "urn:jnet21:municipality:0003:3ecee6b3d40d06a6f04504a6e86ee24499f49167c5505e48148b940a60a9723b",
+      "detected": "2026-12-21T19:24:38+09:00"
+    },
+    {
+      "url": "https://www.city.sapporo.jp/kita/s183/158358.html",
+      "title": "令和8年度北保健センターおすすめランチ実施日程を掲載しました",
+      "day": "2026-12-01",
+      "hash": "75b143b2e5f9b70b442f446de8a25d2d0576c17cd5f95c35443a41182e7aa71d",
+      "guid": "urn:jnet21:municipality:0003:a33ab731e59a31387d19bf2171feb9b86d4a555c72a632495582f37831e887bb",
+      "detected": "2026-12-21T19:24:38+09:00"
+    },
+    {
+      "url": "https://www.city.sapporo.jp/kita/s183/241564.html",
+      "title": "令和9年1月27日北区市民健康教育講座を開催します",
+      "day": "2026-12-01",
+      "hash": "15ef3a94573971d938bba6315a68fd9cfc35f5b8676c93c8df0d034a6b102ea8",
+      "guid": "urn:jnet21:municipality:0003:541c7bf3e7e986164ec7c2bce707a3f4fa8837a9a6200ec54b71108c0a0abe39",
+      "detected": "2026-12-21T19:24:38+09:00"
+    },
+    {
+      "url": "https://www.city.sapporo.jp/kita/s178/news/shinkotoninishi/241853.html",
+      "title": "（2026年11月27日：新琴似西地区）札幌こばと保育園でイルミネーションの点灯式が行われました！",
+      "day": "2026-11-27",
+      "hash": "9c5bbaa24bd1e45d6ec64857080ce9588a72fdb14dd66e2f4db8615e8dac3284",
+      "guid": "urn:jnet21:municipality:0003:9828713b389aa0a1a8a2277c7965403a75b7adaeeab5e590af225c56506384a2",
+      "detected": "2026-12-21T19:24:38+09:00"
+    },
+    {
+      "url": "https://www.city.sapporo.jp/kita/s178/news/asabu/241702.html",
+      "title": "（2026年11月27日：麻生地区）イオン札幌麻生店に感謝状が贈られました！",
+      "day": "2026-11-27",
+      "hash": "ef57acc4373f573816245ad745fee98ee2c7c1b397a7f9d6f026e57299e5aa84",
+      "guid": "urn:jnet21:municipality:0003:7204f350821fff9cdc812a8f3f1fb26369f060df4b253971cf52aa80a565e746",
+      "detected": "2026-12-21T19:24:38+09:00"
+    },
+    {
+      "url": "https://www.city.sapporo.jp/kita/s178/news/tessei/242070.html",
+      "title": "（2026年11月26日：鉄西地区）北九条小学校連携イベントが「さつきた８・１」で開催されました！",
+      "day": "2026-11-24",
+      "hash": "c96d1c1941cb32849a2500dc783d015263c66690ba57b3a02033858a79894933",
+      "guid": "urn:jnet21:municipality:0003:df5c655b6909ec0d74c8735439ca3833feebc70c982d07aac39b5a53eb39e764",
+      "detected": "2026-12-21T19:24:38+09:00"
+    }
+  ],
+  "latest": {
+    "https://www.city.sapporo.jp/kita/s187/242966.html": {
+      "day": "2026-12-21",
+      "hash": "431251b038b00d2d3b792ef1dfe626658e6c9586b448a62cbf3ccd015fa2289f"
+    },
+    "https://www.city.sapporo.jp/kita/s178/242706.html": {
+      "day": "2026-12-21",
+      "hash": "09f66419fe32ecc45f0733755b5ae03ccad9c4e5592490b75cf5c5fbea0f6582"
+    },
+    "https://www.city.sapporo.jp/kita/s183/242271.html": {
+      "day": "2026-12-21",
+      "hash": "32a556b073f694d66a8c0b15660bd009b3b003ff78d914e7703511a1c2c44832"
+    },
+    "https://www.city.sapporo.jp/kita/s179/241907.html": {
+      "day": "2026-12-17",
+      "hash": "810b34dc3ec0f38eaa534fd25217252b207bd698e7ef4c3e8c954eca0331d2c6"
+    },
+    "https://www.city.sapporo.jp/kita/s185/186631.html": {
+      "day": "2026-12-15",
+      "hash": "0c8edaf70ef4462d1738b11f216c0e248264e3c7b90957ed2c14538221396733"
+    },
+    "https://www.city.sapporo.jp/kita/s187/242230.html": {
+      "day": "2026-12-11",
+      "hash": "a44244346d9f6849239a182d39899efa81a7cffaf9a499b8d75b30fe06fa9f10"
+    },
+    "https://www.city.sapporo.jp/kita/s183/242108.html": {
+      "day": "2026-12-10",
+      "hash": "a56feb026bc972a8ea7b2a06a9caea699c25d07a70bdb0de250089cc11eb3a9c"
+    },
+    "https://www.city.sapporo.jp/kita/s187/242177.html": {
+      "day": "2026-12-09",
+      "hash": "f2e4e01050294a2c83c7b6cc01ca9773cb575c381cf0873b525d2bead7df29f4"
+    },
+    "https://www.city.sapporo.jp/kita/s187/242173.html": {
+      "day": "2026-12-09",
+      "hash": "d0298ea54028bbb91f6b926c449ca689b363b3a04414a65613c1f0a7333799e7"
+    },
+    "https://www.city.sapporo.jp/kita/s178/news/sonota/242227.html": {
+      "day": "2026-12-07",
+      "hash": "faee71094e26710b4f5128aedced57c3300313c5a681879118c2b31eacc60539"
+    },
+    "https://www.city.sapporo.jp/kita/s187/242154.html": {
+      "day": "2026-12-07",
+      "hash": "a40e0a505024af393dedc8265baabe688593ed7d97e081dd54810a4642e907b9"
+    },
+    "https://www.city.sapporo.jp/kita/s178/news/shinkawa/241929.html": {
+      "day": "2026-12-04",
+      "hash": "2fa778163735208852363b88579b891f367a7c19bcac971c3a4634cfb8a3a3d2"
+    },
+    "https://www.city.sapporo.jp/kita/s183/241564.html": {
+      "day": "2026-12-01",
+      "hash": "15ef3a94573971d938bba6315a68fd9cfc35f5b8676c93c8df0d034a6b102ea8"
+    },
+    "https://www.city.sapporo.jp/kita/s183/158358.html": {
+      "day": "2026-12-01",
+      "hash": "75b143b2e5f9b70b442f446de8a25d2d0576c17cd5f95c35443a41182e7aa71d"
+    },
+    "https://www.city.sapporo.jp/kita/s178/news/shinkotoninishi/241853.html": {
+      "day": "2026-11-27",
+      "hash": "9c5bbaa24bd1e45d6ec64857080ce9588a72fdb14dd66e2f4db8615e8dac3284"
+    },
+    "https://www.city.sapporo.jp/kita/s178/news/asabu/241702.html": {
+      "day": "2026-11-27",
+      "hash": "ef57acc4373f573816245ad745fee98ee2c7c1b397a7f9d6f026e57299e5aa84"
+    },
+    "https://www.city.sapporo.jp/kita/s178/news/tessei/242070.html": {
+      "day": "2026-11-24",
+      "hash": "c96d1c1941cb32849a2500dc783d015263c66690ba57b3a02033858a79894933"
+    }
+  },
+  "lists": {
+    "long": [
+      "https://www.city.sapporo.jp/kita/s187/242966.html",
+      "https://www.city.sapporo.jp/kita/s178/242706.html",
+      "https://www.city.sapporo.jp/kita/s183/242271.html",
+      "https://www.city.sapporo.jp/kita/s179/241907.html",
+      "https://www.city.sapporo.jp/kita/s185/186631.html",
+      "https://www.city.sapporo.jp/kita/s187/242230.html",
+      "https://www.city.sapporo.jp/kita/s183/242108.html",
+      "https://www.city.sapporo.jp/kita/s187/242177.html",
+      "https://www.city.sapporo.jp/kita/s187/242173.html",
+      "https://www.city.sapporo.jp/kita/s178/news/sonota/242227.html",
+      "https://www.city.sapporo.jp/kita/s187/242154.html",
+      "https://www.city.sapporo.jp/kita/s178/news/shinkawa/241929.html",
+      "https://www.city.sapporo.jp/kita/s183/241564.html",
+      "https://www.city.sapporo.jp/kita/s183/158358.html",
+      "https://www.city.sapporo.jp/kita/s178/news/shinkotoninishi/241853.html",
+      "https://www.city.sapporo.jp/kita/s178/news/asabu/241702.html",
+      "https://www.city.sapporo.jp/kita/s178/news/tessei/242070.html",
+      "https://www.city.sapporo.jp/kita/s178/241378.html",
+      "https://www.city.sapporo.jp/kita/s178/241386.html",
+      "https://www.city.sapporo.jp/kita/s183/191422.html",
+      "https://www.city.sapporo.jp/kita/s178/235145.html",
+      "https://www.city.sapporo.jp/kita/s178/235144.html",
+      "https://www.city.sapporo.jp/kita/s178/235143.html",
+      "https://www.city.sapporo.jp/kita/s178/235138.html",
+      "https://www.city.sapporo.jp/kita/s178/235141.html",
+      "https://www.city.sapporo.jp/kita/s178/235140.html",
+      "https://www.city.sapporo.jp/kita/s178/235142.html",
+      "https://www.city.sapporo.jp/kita/s178/235139.html",
+      "https://www.city.sapporo.jp/kita/s178/235137.html",
+      "https://www.city.sapporo.jp/kita/s187/234918.html",
+      "https://www.city.sapporo.jp/kita/s183/179224.html",
+      "https://www.city.sapporo.jp/kita/s178/235136.html",
+      "https://www.city.sapporo.jp/kita/s178/235135.html",
+      "https://www.city.sapporo.jp/kita/s181/131372.html",
+      "https://www.city.sapporo.jp/kita/s178/235134.html",
+      "https://www.city.sapporo.jp/kita/s178/230210.html",
+      "https://www.city.sapporo.jp/kita/s183/230181.html",
+      "https://www.city.sapporo.jp/kita/s187/229423.html",
+      "https://www.city.sapporo.jp/kita/s178/230209.html",
+      "https://www.city.sapporo.jp/kita/s178/230208.html",
+      "https://www.city.sapporo.jp/kita/s187/229417.html",
+      "https://www.city.sapporo.jp/kita/s187/229415.html",
+      "https://www.city.sapporo.jp/kita/s187/229414.html",
+      "https://www.city.sapporo.jp/kita/s191/229416.html",
+      "https://www.city.sapporo.jp/kita/s178/230206.html",
+      "https://www.city.sapporo.jp/kita/s178/230207.html",
+      "https://www.city.sapporo.jp/kita/s178/230205.html",
+      "https://www.city.sapporo.jp/kita/s183/177910.html",
+      "https://www.city.sapporo.jp/kita/s187/229413.html",
+      "https://www.city.sapporo.jp/kita/s178/230203.html",
+      "https://www.city.sapporo.jp/kita/s178/230204.html",
+      "https://www.city.sapporo.jp/kita/s178/230202.html",
+      "https://www.city.sapporo.jp/kita/s178/230200.html",
+      "https://www.city.sapporo.jp/kita/s178/230201.html",
+      "https://www.city.sapporo.jp/kita/s178/230198.html",
+      "https://www.city.sapporo.jp/kita/s178/230197.html",
+      "https://www.city.sapporo.jp/kita/s178/230199.html",
+      "https://www.city.sapporo.jp/kita/s178/230196.html",
+      "https://www.city.sapporo.jp/kita/s178/230195.html",
+      "https://www.city.sapporo.jp/kita/s178/230194.html"
+    ],
+    "notice": [
+      "https://www.city.sapporo.jp/kita/s183/242271.html",
+      "https://www.city.sapporo.jp/kita/s178/242706.html",
+      "https://www.city.sapporo.jp/kita/s179/241907.html"
+    ],
+    "machi": [
+      "https://www.city.sapporo.jp/kita/s187/242966.html",
+      "https://www.city.sapporo.jp/kita/s187/242230.html",
+      "https://www.city.sapporo.jp/kita/s187/242173.html"
+    ]
+  }
+}
