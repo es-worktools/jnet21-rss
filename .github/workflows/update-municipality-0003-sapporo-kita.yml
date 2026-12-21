@@ -1,0 +1,56 @@
+# PRODUCTION CANDIDATE: apply only after explicit approval.
+name: Update Municipality 0003 Sapporo Kita RSS
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 0,6,12,18 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: municipality-0003-sapporo-kita
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      CODE: _rss_internal/0003
+      STATE: _rss_internal/0003/state.json
+      RSS: municipality-0003-sapporo-kita.xml
+      WORKFLOW: .github/workflows/update-municipality-0003-sapporo-kita.yml
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12.16"
+      - name: Install parser
+        run: python -m pip install --no-cache-dir lxml==6.2.1
+      - name: Verify prior pair and generate in temporary directory
+        run: |
+          set -euo pipefail
+          test -s "$STATE" && test -s "$RSS"
+          python "$CODE/sapporo_kita.py" --aliases "$CODE/aliases.json" \
+            --previous "$STATE" --previous-rss "$RSS" --out "$RUNNER_TEMP/kita-out"
+      - name: Commit only RSS and paired ledger
+        run: |
+          set -euo pipefail
+          cp "$RUNNER_TEMP/kita-out/state.json" "$STATE"
+          cp "$RUNNER_TEMP/kita-out/kita-candidate.xml" "$RSS"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$STATE" "$RSS"
+          git diff --cached --quiet && exit 0
+          git commit -m "Update Municipality 0003 Sapporo Kita RSS"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            # Stop if someone changed this feed/state/config while generating.
+            git diff --quiet HEAD^ origin/main -- "$STATE" "$RSS" "$CODE" "$WORKFLOW" || exit 1
+            git rebase origin/main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$((attempt * 3))"
+          done
+          exit 1
