@@ -1,12 +1,9 @@
 ﻿施設名,コース番号,セミナー名,開催開始日,日程,受付状況,受付判定,URL
 ポリテクセンター名古屋港,E8007,現場のための電気保全技術,2026-09-30,9/30(水)～10/1(木),名古屋港湾主催・受付状況個別表記なし,（空欄）,https://www3.jeed.go.jp/aichi/poly/zaishoku/hl52qs00000284xq-att/or3a63000000p6s3.pdf
-ポリテクセンター伊勢,7E022,有接点シーケンス制御の実践技術,2026-12-20,"12/20（火）,21（水）",記載なし,（空欄）,https://www3.jeed.go.jp/ise/poly/zaishoku/A401-022-A-2.html
-ポリテクセンター釧路,5D050,ＰＬＣ制御の回路技術,2026-12-21,12/21（月），22（火）,記載なし,（空欄）,https://www3.jeed.go.jp/kushiro/poly/zaishoku/2026/5D050.html
 ポリテクセンター三重,6H141,木造住宅の架構設計技術,2026-12-22,"12/22,12/23",記載なし,（空欄）,https://www3.jeed.go.jp/mie/poly/zaishoku/2026/6H141.html
 ポリテクセンター伊勢,7M222,製造業に活かす品質管理技法,2026-12-22,"12/22(木),12/23（金)",記載なし,（空欄）,https://www3.jeed.go.jp/ise/poly/zaishoku/X303-A06-A-2.html
 ポリテクセンター埼玉,E030A,ＨＤＬによるＬＳＩ開発技術（VHDL編）,2026-12-22,"12/22,23",─,（空欄）,https://www3.jeed.go.jp/saitama/poly/worker/seminar/2026/e030a.html
 ポリテクセンター富山,3D053,ＰＬＣによる電気空気圧技術,2026-12-22,"12/22,23",残りわずか,残りわずか,https://www3.jeed.go.jp/toyama/poly/zaishoku/2026/3D053.html
-ポリテクセンター広島,P2201,三次元測定技術,2026-12-22,"12/22,23",残りわずか,残りわずか,https://www3.jeed.go.jp/hiroshima/poly/zaishoku/2026/P2201.html
 ポリテクセンター岡山,4M103,実践機械製図,2026-12-23,"12/23(水),24(木),25(金)",受付中 (空席:6),受付中,https://www3.jeed.go.jp/okayama/poly/zaishoku/2026/4M103.html
 ポリテクセンター福井,7H112,冷媒配管の施工と空調機器据付け技術,2026-12-24,12/24(木)・25(金),受付中,受付中,https://www3.jeed.go.jp/fukui/poly/zaishoku/2026/7H112.html
 ポリテクセンター君津,KM014,３次元ＣＡＤを活用したソリッドモデリング技術,2027-01-05,1/5（火）、1/6（水）,受付中,受付中,https://www3.jeed.go.jp/kimitsu/poly/zaishoku/2026/KM014.html
@@ -17,12 +14,9 @@
 ポリテクセンター函館,3M005,被覆アーク溶接技能クリニック,2027-01-07,"R9 1/7,8",受付中,受付中,https://www3.jeed.go.jp/hakodate/poly/zaishoku/2026/8X3M005.html
 ポリテクセンター君津,KM024,３次元ＣＡＤを活用したソリッドモデリング技術（アドバンス編）,2027-01-07,1/7（木）、1/8（金）,受付中,受付中,https://www3.jeed.go.jp/kimitsu/poly/zaishoku/2026/KM024.html
 ポリテクセンター埼玉,S012A,戦略的現場管理者の育成 （できる管理者になろう）,2027-01-07,"1/7,8",─,（空欄）,https://www3.jeed.go.jp/saitama/poly/worker/seminar/2026/s012a.html
-ポリテクセンター山口,9M206,マシニングセンタプログラミング技術,2027-01-07,1/7（木）、8（金）,受付中,受付中,https://www3.jeed.go.jp/yamaguchi/poly/zaishoku/2026/9M206.html
 ポリテクセンター愛媛,4M521,半自動アーク溶接技能クリニック,2027-01-07,"1/7(木),8(金)",受付中,受付中,https://www3.jeed.go.jp/ehime/poly/seminar/2026/4M521.html
 ポリテクセンター福井,7H212,トラブル事例から学ぶ各種管の加工・接合技術,2027-01-07,1/7(木)・8(金),受付中,受付中,https://www3.jeed.go.jp/fukui/poly/zaishoku/2026/7H212.html
 ポリテクセンター兵庫,M2116,半自動アーク溶接技能クリニック＜各種姿勢編＞,2027-01-08,"1/8,9",受付中,受付中,https://www3.jeed.go.jp/hyogo/poly/contents/holding/2026/M2116.html
-ポリテクセンター兵庫,H2021,継手・仕口の製作実践技術,2027-01-09,"1/9,10,11",受付中,受付中,https://www3.jeed.go.jp/hyogo/poly/contents/holding/2026/H2021.html
-ポリテクセンター山口,9M110,ＴＩＧ溶接技能クリニック（固定管）,2027-01-09,1/9（土）、10（日）,受付中,受付中,https://www3.jeed.go.jp/yamaguchi/poly/zaishoku/2026/9M110.html
 ポリテクセンター沖縄,H0141,ＢＩＭを用いた建築設計技術,2027-01-09,令和9年1月9日（土）、令和9年1月10日（日）、令和9年1月16日（土）,受付中,受付中,https://www3.jeed.go.jp/okinawa/poly/zaishoku/2026/H0141.html
 ポリテクセンター長崎,5H021,管工事の施工管理技術,2027-01-09,"1/9(土),10(日)",受付中,受付中,https://www3.jeed.go.jp/nagasaki/poly/zaishoku/2026/5H021.html
 ポリテクセンター鳥取,1H111,実践建築設計２次元ＣＡＤ技術,2027-01-09,"1/9(土),16(土),23(土)",受付中,受付中,https://www3.jeed.go.jp/tottori/poly/zaishoku/2026/1H111.html
@@ -37,7 +31,6 @@
 ポリテクセンター福岡,1D121,ＰＬＣによるタッチパネル活用技術,2027-01-12,"1/12(火),1/13(水)",受付中,受付中,https://www3.jeed.go.jp/fukuoka/poly/zaishoku/2026/1D121.html
 ポリテクセンター福島,FMB13,半自動アーク溶接技能クリニック（２日間）,2027-01-12,1/12(火)、1/13(水),記載なし,（空欄）,https://www3.jeed.go.jp/fukushima/poly/zaishoku/2026/FMB13.html
 ポリテクセンター長崎,5M234,ＴＩＧ溶接技能クリニック,2027-01-12,"1/12(火),13(水)",受付中,受付中,https://www3.jeed.go.jp/nagasaki/poly/zaishoku/2026/5M234.html
-ポリテクセンター関東,H3112,ドローンを活用した建物劣化診断技術,2027-01-12,"1/12,13",受付中,受付中,https://www3.jeed.go.jp/kanagawa/poly/seminar/2026/H3112.html
 ポリテクセンター関西,C8061,生産機械設備の自動化技術,2027-01-12,"2027/1/12,13,14,15",受付中,受付中,https://www3.jeed.go.jp/osaka/poly/zaishoku/C8061.html
 ポリテクセンター鹿児島,5M129,ＣＡＭ技術,2027-01-12,R9/1/12(火)、1/13(水)、1/14(木),受付中,受付中,https://www3.jeed.go.jp/kagoshima/poly/zaishoku/2026/5M129.html
 ポリテクセンターいわき,IMBD2,ステンレス鋼のＴＩＧ溶接技能クリニック（３日間コース）,2027-01-13,1/13(水)、1/14(木)、1/15(金),受付中,受付中,https://www3.jeed.go.jp/iwaki/poly/zaishoku/2026/IMBD2.html
@@ -48,7 +41,6 @@
 ポリテクセンター京都,P2091,マイコン制御システム開発技術（Ａｒｄｕｉｎｏ編）,2027-01-13,1/13(水)～14(木),受付中,受付中,https://www3.jeed.go.jp/kyoto/poly/zaishoku/2026/P2091.html
 ポリテクセンター京都,P0532,ＴＩＧ溶接技能クリニック,2027-01-13,1/13(水)～14(木),受付中,受付中,https://www3.jeed.go.jp/kyoto/poly/zaishoku/2026/P0532.html
 ポリテクセンター佐賀,4M204,半自動アーク溶接技能クリニック,2027-01-13,"1/13(水),14(木)",受付中,受付中,https://www3.jeed.go.jp/saga/poly/zaishoku/2026/4M204.html
-ポリテクセンター兵庫,E300I,有接点シーケンス制御の実践技術,2027-01-13,"1/13,14,15",残りわずか,残りわずか,https://www3.jeed.go.jp/hyogo/poly/contents/holding/2026/E300I.html
 ポリテクセンター加古川,M234,ステンレス鋼のＴＩＧ溶接技能クリニック（板材編）,2027-01-13,"1/13,14",受付中,受付中,https://www3.jeed.go.jp/kakogawa/poly/zaishoku/2026/M234.html
 ポリテクセンター加古川,H041,トラブル事例から学ぶ各種管の加工・接合技術（異種管接合編）,2027-01-13,"1/13,14,15",受付中,受付中,https://www3.jeed.go.jp/kakogawa/poly/zaishoku/2026/H041.html
 ポリテクセンター和歌山,F13-1,空調熱負荷と空気線図に基づく温熱環境計画手法,2027-01-13,2027年1/13(水)、14(木),受付中,受付中,https://www3.jeed.go.jp/wakayama/poly/zaishoku/F13-1.html
@@ -104,7 +96,6 @@
 ポリテクセンター関西,C0281,ツールを活用した公差設計技術,2027-01-14,"2027/1/14,15",残りわずか,残りわずか,https://www3.jeed.go.jp/osaka/poly/zaishoku/C0281.html
 ポリテクセンター関西,B0452,産業用ロボット活用技術《使用ロボット:三菱電機RV-2FR-Q》,2027-01-14,"2027/1/14,15",残りわずか,残りわずか,https://www3.jeed.go.jp/osaka/poly/zaishoku/B0452.html
 ポリテクセンター関西,B1092,空調熱負荷と空気線図に基づく温熱環境計画手法,2027-01-14,"2027/1/14,15",受付中,受付中,https://www3.jeed.go.jp/osaka/poly/zaishoku/B1092.html
-ポリテクセンター高知,5H008,ドローンを活用した建物劣化診断技術,2027-01-14,1/14（木）、15（金）,受付中,受付中,https://www3.jeed.go.jp/kochi/poly/zaishoku/2026/5H008.html
 ポリテクセンター和歌山,M54-1,アルミニウム合金のＴＩＧ溶接技能クリニック,2027-01-16,2027年1/16（土）、17（日）,受付中,受付中,https://www3.jeed.go.jp/wakayama/poly/zaishoku/M54-1.html
 ポリテクセンター宮崎,3H004,冷媒配管の施工と空調機器据付け技術＜エアコン据付技術＞,2027-01-16,令和9年1月16日（土）、1月17日（日）,受付中,受付中,https://www3.jeed.go.jp/miyazaki/poly/zaishoku/copy_of_2026_C202-A01-A.html
 ポリテクセンター宮崎,3M038,ＴＩＧ溶接技能クリニック,2027-01-16,令和9年1月16日（土）、1月17日（日）,募集中,受付中,https://www3.jeed.go.jp/miyazaki/poly/zaishoku/copy_of_2026_B202-006-A.html
@@ -119,11 +110,12 @@
 ポリテクセンター北海道,1D312,【New】Ｊａｖａによる組込みシステムのサーバサイドプログラム開発,2027-01-18,"令和9年1月18日(月),19日(火)",受付中,受付中,https://www3.jeed.go.jp/hokkaido/poly/zaishoku/2026/1D312.html
 ポリテクセンター君津,KM052,精密測定技術,2027-01-18,1/18（月）、1/19（火）,受付中,受付中,https://www3.jeed.go.jp/kimitsu/poly/zaishoku/2026/KM052.html
 ポリテクセンター新潟,1D032,シーケンス制御による電動機制御技術,2027-01-18,"1/18,19",記載なし,（空欄）,https://www3.jeed.go.jp/niigata/poly/zaishoku/2026/1D032.html
-ポリテクセンター関東,M0215,実践機械製図（寸法編）,2027-01-18,"1/18,19,20",受付中,受付中,https://www3.jeed.go.jp/kanagawa/poly/seminar/2026/M0215.html
+ポリテクセンター関東,M0215,実践機械製図（寸法編）,2027-01-18,"1/18,19,20",残りわずか,残りわずか,https://www3.jeed.go.jp/kanagawa/poly/seminar/2026/M0215.html
 ポリテクセンター三重,6H072,木造住宅の基本計画技術,2027-01-19,"1/19,1/20",記載なし,（空欄）,https://www3.jeed.go.jp/mie/poly/zaishoku/2026/6H072.html
 ポリテクセンター京都,P2522,制御盤製作技術（配線設計編）,2027-01-19,1/19(火)～21(木),受付中,受付中,https://www3.jeed.go.jp/kyoto/poly/zaishoku/2026/P2522.html
 ポリテクセンター会津,AHB04,継手・仕口の製作実践技術,2027-01-19,1/19(火)・20(水)・21(木)・22(金),受付中,受付中,https://www3.jeed.go.jp/aizu/poly/zaishoku/2026/AHB04.html
 ポリテクセンター兵庫,M0081,設計に活かす３次元ＣＡＤアセンブリ技術,2027-01-19,"1/19,20,21",残りわずか,残りわずか,https://www3.jeed.go.jp/hyogo/poly/contents/holding/2026/M0081.html
+ポリテクセンター兵庫,E5071,高圧電気設備の保守点検技術（リレー試験編）,2027-01-19,"1/19,20",残りわずか,残りわずか,https://www3.jeed.go.jp/hyogo/poly/contents/holding/2026/E5071.html
 ポリテクセンター函館,3H007,トラブル事例から学ぶ各種管の加工・接合技術,2027-01-19,"R9 1/19,20",受付中,受付中,https://www3.jeed.go.jp/hakodate/poly/zaishoku/2026/8X3H007.html
 ポリテクセンター加古川,M111,設計に活かす３次元ＣＡＤアセンブリ技術,2027-01-19,"1/19,20,21",受付中,受付中,https://www3.jeed.go.jp/kakogawa/poly/zaishoku/2026/M111.html
 ポリテクセンター北海道,1H411,ＢＩＭを用いた建築設計技術（モデリング編）,2027-01-19,"令和9年1月19日(火),20日(水)",受付中,受付中,https://www3.jeed.go.jp/hokkaido/poly/zaishoku/2026/1H411.html
@@ -331,7 +323,7 @@
 ポリテクセンター長野,8D061,ＰＬＣによるＦＡセンサ活用技術,2027-02-03,"2/3(水),4(木)",受付中,受付中,https://www3.jeed.go.jp/nagano/poly/zaishoku/2026/8D061.html
 ポリテクセンター関東,M2112,プラスチック射出成形品の設計,2027-02-03,"2/3,4,5",受付中,受付中,https://www3.jeed.go.jp/kanagawa/poly/seminar/2026/M2112.html
 ポリテクセンター関東,E6112,原価管理から見た生産性向上,2027-02-03,"2/3,4",受付中,受付中,https://www3.jeed.go.jp/kanagawa/poly/seminar/2026/E6112.html
-ポリテクセンター関東,M0117,実践機械製図（形状編）,2027-02-03,"2/3,4,5",受付中,受付中,https://www3.jeed.go.jp/kanagawa/poly/seminar/2026/M0117.html
+ポリテクセンター関東,M0117,実践機械製図（形状編）,2027-02-03,"2/3,4,5",残りわずか,残りわずか,https://www3.jeed.go.jp/kanagawa/poly/seminar/2026/M0117.html
 ポリテクセンター関西,B2014,トランジスタ回路の設計・評価技術,2027-02-03,"2027/2/3,4",受付中,受付中,https://www3.jeed.go.jp/osaka/poly/zaishoku/B2014.html
 ポリテクセンター関西,C9395,実践機械製図（手書き・読図編）,2027-02-03,"2027/2/3,4",残りわずか,残りわずか,https://www3.jeed.go.jp/osaka/poly/zaishoku/C9395.html
 ポリテクセンター関西,C6722,生産現場に活かす品質管理技法,2027-02-03,"2027/2/3,4,5",受付中,受付中,https://www3.jeed.go.jp/osaka/poly/zaishoku/C6722.html
@@ -416,7 +408,7 @@
 ポリテクセンター広島,H0402,実践建築設計２次元ＣＡＤ技術（詳細図編）,2027-02-13,"2/13,2/14",受付中,受付中,https://www3.jeed.go.jp/hiroshima/poly/zaishoku/2026/H0402.html
 ポリテクセンター三重,6M013,２次元ＣＡＤによる機械製図技術（作図・編集編）,2027-02-15,"2/15,2/16,2/17",記載なし,（空欄）,https://www3.jeed.go.jp/mie/poly/zaishoku/2026/6M013.html
 ポリテクセンター兵庫,M221E,ステンレス鋼のＴＩＧ溶接技能クリニック＜薄肉固定管編＞,2027-02-15,"2/15,16,17",受付中,受付中,https://www3.jeed.go.jp/hyogo/poly/contents/holding/2026/M221E.html
-ポリテクセンター兵庫,M012B,フライス盤加工技術,2027-02-15,"2/15,16,17,18",受付中,受付中,https://www3.jeed.go.jp/hyogo/poly/contents/holding/2026/M012B.html
+ポリテクセンター兵庫,M012B,フライス盤加工技術,2027-02-15,"2/15,16,17,18",残りわずか,残りわずか,https://www3.jeed.go.jp/hyogo/poly/contents/holding/2026/M012B.html
 ポリテクセンター兵庫,H3021,仕上施工図作成実践技術,2027-02-15,"2/15,16",受付中,受付中,https://www3.jeed.go.jp/hyogo/poly/contents/holding/2026/H3021.html
 ポリテクセンター北海道,1H412,木造住宅の断熱材施工法の実践技術（寒冷地における住宅の省エネについて）,2027-02-15,"令和9年2月15日(月),16日(火)",受付中,受付中,https://www3.jeed.go.jp/hokkaido/poly/zaishoku/2026/1H412.html
 ポリテクセンター千葉,M0901,設計者ＣＡＥを活用した構造解析,2027-02-15,"2/15,16",受付中,受付中,https://www3.jeed.go.jp/chiba/poly/zaishoku/2026/M0901.html
