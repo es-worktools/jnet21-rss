@@ -4,6 +4,14 @@
   "old_sha256": "93f2005ccd932f4305869c1b1ee894e61fcbcebcd400ee4af6b02589a438cfff",
   "events": [
     {
+      "url": "https://www.city.sapporo.jp/kita/s183/241473.html",
+      "title": "会計年度任用職員（栄養士（区健康・子ども課２種））の募集について",
+      "day": "2026-12-24",
+      "hash": "5ba229c0e14402edcc85a2d79bd2287b6616f7659b20aa35d51ad1a072083a64",
+      "guid": "urn:jnet21:municipality:0003:09d4312651844b65b2cc237b8c02ec5944378a631079c4035f6efb9e3e664db4",
+      "detected": "2026-12-24T07:55:45.233479+09:00"
+    },
+    {
       "url": "https://www.city.sapporo.jp/kita/s187/242966.html",
       "title": "12月のすこやか倶楽部「ご近所薬局のお役立ち講座」を開催しました",
       "day": "2026-12-21",
@@ -208,10 +216,15 @@
     "https://www.city.sapporo.jp/kita/s178/news/tessei/242070.html": {
       "day": "2026-11-24",
       "hash": "c96d1c1941cb32849a2500dc783d015263c66690ba57b3a02033858a79894933"
+    },
+    "https://www.city.sapporo.jp/kita/s183/241473.html": {
+      "day": "2026-12-24",
+      "hash": "5ba229c0e14402edcc85a2d79bd2287b6616f7659b20aa35d51ad1a072083a64"
     }
   },
   "lists": {
     "long": [
+      "https://www.city.sapporo.jp/kita/s183/241473.html",
       "https://www.city.sapporo.jp/kita/s187/242966.html",
       "https://www.city.sapporo.jp/kita/s178/242706.html",
       "https://www.city.sapporo.jp/kita/s183/242271.html",
@@ -270,13 +283,12 @@
       "https://www.city.sapporo.jp/kita/s178/230199.html",
       "https://www.city.sapporo.jp/kita/s178/230196.html",
       "https://www.city.sapporo.jp/kita/s178/230195.html",
-      "https://www.city.sapporo.jp/kita/s178/230194.html",
-      "https://www.city.sapporo.jp/kita/s191/229412.html"
+      "https://www.city.sapporo.jp/kita/s178/230194.html"
     ],
     "notice": [
+      "https://www.city.sapporo.jp/kita/s183/241473.html",
       "https://www.city.sapporo.jp/kita/s183/242271.html",
-      "https://www.city.sapporo.jp/kita/s178/242706.html",
-      "https://www.city.sapporo.jp/kita/s179/241907.html"
+      "https://www.city.sapporo.jp/kita/s178/242706.html"
     ],
     "machi": [
       "https://www.city.sapporo.jp/kita/s187/242966.html",
