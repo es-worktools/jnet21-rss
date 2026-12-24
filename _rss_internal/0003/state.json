@@ -4,6 +4,14 @@
   "old_sha256": "93f2005ccd932f4305869c1b1ee894e61fcbcebcd400ee4af6b02589a438cfff",
   "events": [
     {
+      "url": "https://www.city.sapporo.jp/kita/s187/243083.html",
+      "title": "12月の「鉄西地区なかよしクラブ」（子育てサロン）が行われました",
+      "day": "2026-12-24",
+      "hash": "fd801ec30b7551142371058b1cee05fe835879603a5c613ed111ec1a99e451bb",
+      "guid": "urn:jnet21:municipality:0003:8ac81594ac787e733e6cce3297c50372e1f16c92361c78c64194ffd9fab3692b",
+      "detected": "2026-12-24T22:51:46.017868+09:00"
+    },
+    {
       "url": "https://www.city.sapporo.jp/kita/s183/241473.html",
       "title": "会計年度任用職員（栄養士（区健康・子ども課２種））の募集について",
       "day": "2026-12-24",
@@ -220,10 +228,15 @@
     "https://www.city.sapporo.jp/kita/s183/241473.html": {
       "day": "2026-12-24",
       "hash": "5ba229c0e14402edcc85a2d79bd2287b6616f7659b20aa35d51ad1a072083a64"
+    },
+    "https://www.city.sapporo.jp/kita/s187/243083.html": {
+      "day": "2026-12-24",
+      "hash": "fd801ec30b7551142371058b1cee05fe835879603a5c613ed111ec1a99e451bb"
     }
   },
   "lists": {
     "long": [
+      "https://www.city.sapporo.jp/kita/s187/243083.html",
       "https://www.city.sapporo.jp/kita/s183/241473.html",
       "https://www.city.sapporo.jp/kita/s187/242966.html",
       "https://www.city.sapporo.jp/kita/s178/242706.html",
@@ -282,8 +295,7 @@
       "https://www.city.sapporo.jp/kita/s178/230197.html",
       "https://www.city.sapporo.jp/kita/s178/230199.html",
       "https://www.city.sapporo.jp/kita/s178/230196.html",
-      "https://www.city.sapporo.jp/kita/s178/230195.html",
-      "https://www.city.sapporo.jp/kita/s178/230194.html"
+      "https://www.city.sapporo.jp/kita/s178/230195.html"
     ],
     "notice": [
       "https://www.city.sapporo.jp/kita/s183/241473.html",
@@ -291,9 +303,9 @@
       "https://www.city.sapporo.jp/kita/s178/242706.html"
     ],
     "machi": [
+      "https://www.city.sapporo.jp/kita/s187/243083.html",
       "https://www.city.sapporo.jp/kita/s187/242966.html",
-      "https://www.city.sapporo.jp/kita/s187/242230.html",
-      "https://www.city.sapporo.jp/kita/s187/242173.html"
+      "https://www.city.sapporo.jp/kita/s187/242230.html"
     ]
   }
 }
