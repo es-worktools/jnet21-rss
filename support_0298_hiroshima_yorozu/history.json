@@ -2,6 +2,16 @@
   "version": 1,
   "items": [
     {
+      "guid": "urn:hiroshima-yorozu:wp:1016",
+      "title": "「飲食料品に係る消費税率の臨時的な引下げに関する特別相談窓口」設置のお知らせ",
+      "url": "https://www.yorozu-hiroshima.go.jp/news/20261225/",
+      "published": "2026-12-25T11:19:10+09:00",
+      "categories": [
+        "お知らせ"
+      ],
+      "visible": true
+    },
+    {
       "guid": "urn:hiroshima-yorozu:wp:1010",
       "title": "「知って、話して、つながる。価格転嫁セミナー&個別相談会」のご案内【広島県】",
       "url": "https://www.yorozu-hiroshima.go.jp/news/20261222/",
