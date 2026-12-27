@@ -33542,14 +33542,14 @@
     },
     "81313d2a9bac835c5ca28026b66d6ad431cd42bcea5343d5da4ba15c1e09ffe2": {
       "code": "5H021",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター長崎",
       "key": "81313d2a9bac835c5ca28026b66d6ad431cd42bcea5343d5da4ba15c1e09ffe2",
       "list_url": "https://www3.jeed.go.jp/nagasaki/poly/zaishoku/2026/index3.html",
-      "raw_status": "受付中",
+      "raw_status": "締切",
       "schedule": "1/9(土),10(日)",
       "start_date": "2027-01-09",
-      "status_category": "受付中",
+      "status_category": "受付終了",
       "title": "管工事の施工管理技術",
       "url": "https://www3.jeed.go.jp/nagasaki/poly/zaishoku/2026/5H021.html"
     },
