@@ -58151,14 +58151,14 @@
     },
     "e63f238f202b66bc1f38452c29f18bb8018d66f1c25be883b168573738af6d64": {
       "code": "5M234",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター長崎",
       "key": "e63f238f202b66bc1f38452c29f18bb8018d66f1c25be883b168573738af6d64",
       "list_url": "https://www3.jeed.go.jp/nagasaki/poly/zaishoku/2026/index3.html",
-      "raw_status": "受付中",
+      "raw_status": "締切",
       "schedule": "1/12(火),13(水)",
       "start_date": "2027-01-12",
-      "status_category": "受付中",
+      "status_category": "受付終了",
       "title": "ＴＩＧ溶接技能クリニック",
       "url": "https://www3.jeed.go.jp/nagasaki/poly/zaishoku/2026/5M234.html"
     },
