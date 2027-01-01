@@ -55993,14 +55993,14 @@
     },
     "dd6c8b3ed19effd6c5bc7df08398bede86322204629fa03f7279d85de4b630aa": {
       "code": "5M021",
-      "eligible": true,
+      "eligible": false,
       "facility": "ポリテクセンター長崎",
       "key": "dd6c8b3ed19effd6c5bc7df08398bede86322204629fa03f7279d85de4b630aa",
       "list_url": "https://www3.jeed.go.jp/nagasaki/poly/zaishoku/2026/index3.html",
-      "raw_status": "受付中",
+      "raw_status": "締切",
       "schedule": "1/14(木),15(金)",
       "start_date": "2027-01-14",
-      "status_category": "受付中",
+      "status_category": "受付終了",
       "title": "２次元ＣＡＤによる機械製図技術",
       "url": "https://www3.jeed.go.jp/nagasaki/poly/zaishoku/2026/5M021.html"
     },
