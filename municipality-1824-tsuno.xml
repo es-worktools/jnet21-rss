@@ -8,6 +8,13 @@
     <copyright>Copyright (C) TSUNO TOWN All rights reserved.</copyright>
     <item>
       <title>気象注意報・警報</title>
+      <link>https://www.town.tsuno.lg.jp/article?articleId=6b378dcaae6dd2c64aa703df</link>
+      <description />
+      <pubDate>Fri, 01 Jan 2027 11:28:10 GMT</pubDate>
+      <guid isPermaLink="true">https://www.town.tsuno.lg.jp/article?articleId=6b378dcaae6dd2c64aa703df</guid>
+    </item>
+    <item>
+      <title>気象注意報・警報</title>
       <link>https://www.town.tsuno.lg.jp/article?articleId=6b3659cfae6dd2c64aa703dc</link>
       <description />
       <pubDate>Thu, 31 Dec 2026 13:34:06 GMT</pubDate>
@@ -219,13 +226,6 @@
       <description />
       <pubDate>Mon, 30 Nov 2026 15:00:00 GMT</pubDate>
       <guid isPermaLink="true">https://www.town.tsuno.lg.jp/article?articleId=67494890691caa30b590103b</guid>
-    </item>
-    <item>
-      <title>気象注意報・警報</title>
-      <link>https://www.town.tsuno.lg.jp/article?articleId=6b0b2dc14a43174101d3266d</link>
-      <description />
-      <pubDate>Sat, 28 Nov 2026 19:38:41 GMT</pubDate>
-      <guid isPermaLink="true">https://www.town.tsuno.lg.jp/article?articleId=6b0b2dc14a43174101d3266d</guid>
     </item>
   </channel>
 </rss>
