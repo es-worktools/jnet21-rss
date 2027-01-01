@@ -10,15 +10,15 @@
   "hashes": {
     "archive/support-0205-shiga-event.html": "2d8b6df7482b72812767bef4c35ab552bc02ca57e69c2feeb328902580efe417",
     "archive/support-0205-shiga-event.xml": "88a252db2eeca8795dd3c3d68aa7f204600f443d7f954e1f9cb129e8dc4c9e47",
-    "archive/support-0205-shiga-notice.html": "f25d1a361f583ffde3f0f9a2ae2c6262d53cedfb6dddced952cfe8b05704dd07",
-    "archive/support-0205-shiga-notice.xml": "e39327396c0863e25d07fe768df6b93af68e543fb5da82afd6f3d27dd9920e3c",
+    "archive/support-0205-shiga-notice.html": "327bb8e25de9465fdcd9758e10f544195b309667fe223620a03f26871f5f9f56",
+    "archive/support-0205-shiga-notice.xml": "d5e30c5acdb90cf6b997ab3adddda0c4b65f56c185b1acecfb695be41fb86f3f",
     "archive/support-0205-shiga-recruit.html": "6fb248c48dfddae716c4734e7ee7b13e5863334d264162f8690273e4a9a8cfcb",
     "archive/support-0205-shiga-recruit.xml": "d73236a3c46e8468dd2ef2aac614bb836011bb0090e41e3f6ff6e27d2976e66e",
     "support-0205-shiga-event.xml": "3794145d6d1d7ccb279c4005c22b749ff4459f7c5e918843cac6db434980e603",
-    "support-0205-shiga-notice.xml": "252190973cf9b6d06def23a5a168012a747f4808f2155087ff2b950531def6c4",
+    "support-0205-shiga-notice.xml": "acb44a02c27e0c94d157e3d52e4090d7c3e80f1a33e56a9e9cbf26c0f0a20e09",
     "support-0205-shiga-recruit.xml": "b299cc369eaa8cbfe3597bb1d13dc4bdacab4bd75db19cee382d183c2b504ead"
   },
-  "last_query_end": "2026-12-31",
+  "last_query_end": "2027-01-01",
   "observed_categories": {
     "https://www.pref.shiga.lg.jp/ab00/press-release/32885.html": "お知らせ",
     "https://www.pref.shiga.lg.jp/ab00/press-release/33103.html": "お知らせ",
@@ -31,6 +31,7 @@
     "https://www.pref.shiga.lg.jp/ab00/press-release/35205.html": "お知らせ",
     "https://www.pref.shiga.lg.jp/ab00/press-release/35313.html": "お知らせ",
     "https://www.pref.shiga.lg.jp/ab00/press-release/35651.html": "募集",
+    "https://www.pref.shiga.lg.jp/ab00/press-release/35848.html": "お知らせ",
     "https://www.pref.shiga.lg.jp/as00/press-release/33358.html": "お知らせ",
     "https://www.pref.shiga.lg.jp/as00/press-release/33391.html": "お知らせ",
     "https://www.pref.shiga.lg.jp/as00/press-release/33393.html": "お知らせ",
